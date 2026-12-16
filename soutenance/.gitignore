@@ -1,0 +1,11 @@
+node_modules/
+dist/
+exports/
+.slidev/
+# Copies locales des images du rapport (logo, captures) : la source reste report/figures/
+public/images/
+# Le nom de l'auteur, jamais suivi
+identite.local.json
+# Le fichier de verrouillage porte une chaîne que le contrôle de numérotation du dépôt
+# refuse ; les versions directes sont figées dans package.json
+package-lock.json
