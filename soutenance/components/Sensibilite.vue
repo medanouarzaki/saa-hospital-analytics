@@ -26,9 +26,9 @@ const reperes = [
       <span class="graduation etq" style="left: 100%">60</span>
     </div>
     <div class="points">
-      <div><ph-warning-circle class="i" /> <span>La seule valeur absolue qu’aucune source ne publie. Elle fixe 27 360 passages sur la période.</span></div>
-      <div><ph-equals class="i" /> <span>Aucun taux ni délai n’en dépend : numérateur et dénominateur changent ensemble.</span></div>
-      <div><ph-tag class="i" /> <span>Les volumes de passages aux urgences sont toujours présentés comme une hypothèse.</span></div>
+      <div><span>La seule valeur absolue qu’aucune source ne publie. Elle fixe 27 360 passages sur la période.</span></div>
+      <div><span>Aucun taux ni délai n’en dépend : numérateur et dénominateur changent ensemble.</span></div>
+      <div><span>Les volumes de passages aux urgences sont toujours présentés comme une hypothèse.</span></div>
     </div>
   </div>
 </template>

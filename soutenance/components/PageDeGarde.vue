@@ -4,37 +4,40 @@ import { auteur } from '../identite'
 
 <template>
   <div class="garde">
-    <header class="bandeau">
-      <img class="logo-insea" src="/images/INSEA-logo.png" alt="Logo de l'INSEA" />
-      <div class="institution">
-        <div class="nom">Institut National de Statistique et d’Économie Appliquée</div>
-        <div class="etq">Rabat</div>
+    <header class="tete">
+      <img class="insea" src="/images/INSEA-logo.png" alt="Logo de l’INSEA" />
+      <div class="institutions">
+        <div>Royaume du Maroc</div>
+        <div>Haut-Commissariat au Plan</div>
+        <div class="fort">Institut National de Statistique et d’Économie Appliquée</div>
       </div>
-      <img class="logo-hcp" src="/images/HCP-logo.png" alt="Logo du Haut-Commissariat au Plan" />
+      <img class="hcp" src="/images/HCP-logo.png" alt="Logo du Haut-Commissariat au Plan" />
     </header>
+    <div class="filet" />
 
-    <main class="centre">
+    <div class="centre">
       <div class="mention">Soutenance du stage d’application</div>
+      <div class="filet court" />
       <h1 class="intitule">
         Conception et mise en œuvre d’une chaîne de données décisionnelle
         pour le Service d’Accueil et d’Admission&#8239;: de la modélisation à la restitution
       </h1>
-      <div class="lieu">Service d’Accueil et d’Admission — Hôpital Sidi Saïd, Meknès</div>
-    </main>
+      <div class="filet court" />
+    </div>
 
-    <footer class="bas">
-      <div class="col">
-        <div class="etq">Présenté par</div>
-        <div class="auteur">{{ auteur }}</div>
-        <div class="etq">Filière Data &amp; Software Engineering</div>
+    <div class="colonnes">
+      <div>
+        <div class="intit">Réalisé par&#8239;:</div>
+        <div class="valeur">{{ auteur }}</div>
+        <div class="intit">Filière Data &amp; Software Engineering</div>
       </div>
-      <div class="col droite">
-        <div class="ligne">Année universitaire 2025-2026</div>
-        <div class="etq">Stage du 20 juillet au 31 août 2026</div>
-        <div class="etq">Soutenance : 17 décembre 2026</div>
+      <div class="droite">
+        <div class="intit">Organisme d’accueil&#8239;:</div>
+        <div class="valeur">Hôpital Sidi Saïd, Meknès</div>
+        <div class="intit">Stage du 20 juillet au 31 août 2026</div>
       </div>
-    </footer>
-    <div class="bande" />
+    </div>
+    <div class="derniere">Année universitaire 2025-2026 — Soutenance du 17 décembre 2026</div>
   </div>
 </template>
 
@@ -42,86 +45,108 @@ import { auteur } from '../identite'
 .garde {
   position: absolute;
   inset: 0;
+  padding: 30px 72px 26px;
   display: flex;
   flex-direction: column;
-  padding: 36px 84px 0;
+  align-items: center;
+  font-family: 'Fira Sans', sans-serif;
+  color: var(--encre);
   background: #fff;
 }
-.bandeau {
-  display: flex;
+.tete {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 200px 1fr 200px;
   align-items: center;
-  gap: 20px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--gris-filet);
 }
-.logo-insea {
-  height: 62px;
+.insea {
+  height: 78px;
+  justify-self: start;
 }
-.institution .nom {
+.hcp {
+  height: 34px;
+  justify-self: end;
+}
+.institutions {
+  text-align: center;
   font-size: 18px;
-  font-weight: 600;
-  font-variant: small-caps;
-  letter-spacing: 0.02em;
+  line-height: 1.35;
+  color: var(--gris);
 }
-.logo-hcp {
-  height: 32px;
-  margin-left: auto;
+.institutions .fort {
+  color: var(--encre);
+  font-weight: 600;
+}
+.filet {
+  width: 100%;
+  height: 2px;
+  background: var(--vert);
+  margin-top: 16px;
+}
+.filet.court {
+  width: 180px;
+  height: 2px;
+  margin: 0;
 }
 .centre {
   flex: 1;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
+  gap: 24px;
+  text-align: center;
+  padding-bottom: 12px;
 }
 .mention {
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 18px;
+  color: var(--vert);
 }
 .intitule {
-  font-size: 40px !important;
-  line-height: 1.22 !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.015em;
-  max-width: 1020px !important;
-  margin: 0 0 22px !important;
+  font-size: 38px;
+  line-height: 1.25;
+  font-weight: 600;
+  margin: 0;
+  max-width: 1040px;
+  white-space: normal;
   text-wrap: balance;
 }
+.intitule::after {
+  display: none !important;
+}
 .lieu {
-  font-size: 23px;
+  font-size: 24px;
   color: var(--gris);
 }
-.bas {
+.colonnes {
+  width: 100%;
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  padding-bottom: 30px;
+  align-items: flex-start;
+  font-size: 20px;
+  line-height: 1.4;
 }
-.col {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.intit {
+  color: var(--gris);
+}
+.valeur {
+  font-size: 24px;
+  font-weight: 600;
+}
+.valeur-ligne {
+  color: var(--encre);
 }
 .droite {
   text-align: right;
 }
-.auteur {
-  font-size: 24px;
-  font-weight: 600;
-}
-.ligne {
+.derniere {
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--filet);
+  text-align: center;
   font-size: 18px;
-  font-weight: 600;
-}
-.bande {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 10px;
-  background: var(--accent);
+  color: var(--gris);
 }
 </style>

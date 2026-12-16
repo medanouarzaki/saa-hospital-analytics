@@ -5,66 +5,51 @@ const barres = [
   { nom: 'Valeurs', detail: '256 paramètres', parts: [2.0, 20.3, 77.7] },
 ]
 const classes = ['obs', 'doc', 'hyp']
-const legende = [
-  { code: 'OBS', texte: 'vu à l’écran' },
-  { code: 'DOC', texte: 'tiré d’un document' },
-  { code: 'HYP', texte: 'posé par hypothèse' },
-]
-const fmt = (v: number) => v.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %'
+const fmt = (v: number) => v.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %'
 </script>
 
 <template>
-  <div class="prov schema">
+  <div class="prov">
     <div v-for="b in barres" :key="b.nom" class="rang">
       <div class="nom">
         <div class="t">{{ b.nom }}</div>
-        <div class="etq">{{ b.detail }}</div>
+        <div class="legende">{{ b.detail }}</div>
       </div>
       <div class="barre">
-        <div
-          v-for="(p, i) in b.parts"
-          :key="i"
-          class="seg"
-          :class="classes[i]"
-          :style="{ width: p + '%' }"
-        >
+        <div v-for="(p, i) in b.parts" :key="i" class="seg" :class="classes[i]" :style="{ width: p + '%' }">
           <span v-if="p >= 9" class="val chiffre">{{ fmt(p) }}</span>
         </div>
         <span v-if="b.parts[0] < 9" class="hors chiffre">{{ fmt(b.parts[0]) }}</span>
       </div>
     </div>
-    <div class="legende">
-      <div v-for="(l, i) in legende" :key="l.code" class="cle">
-        <span class="carre" :class="classes[i]" />
-        <span><strong>{{ l.code }}</strong> <span class="etq">{{ l.texte }}</span></span>
-      </div>
+    <div class="cle legende">
+      <span><i class="carre obs" /> <b>OBS</b> vu à l’écran</span>
+      <span><i class="carre doc" /> <b>DOC</b> tiré d’un document</span>
+      <span><i class="carre hyp" /> <b>HYP</b> posé par hypothèse</span>
     </div>
   </div>
 </template>
 
 <style scoped>
 .prov {
-  width: 1136px;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 44px;
 }
 .rang {
   display: grid;
-  grid-template-columns: 170px 1fr;
+  grid-template-columns: 190px 1fr;
   align-items: center;
   gap: 20px;
 }
-.nom .t {
-  font-size: 24px;
-  font-weight: 650;
+.t {
+  font-size: 26px;
+  font-weight: 600;
 }
 .barre {
   position: relative;
   display: flex;
-  height: 62px;
-  border-radius: 6px;
-  overflow: visible;
+  height: 58px;
 }
 .seg {
   height: 100%;
@@ -73,52 +58,52 @@ const fmt = (v: number) => v.toLocaleString('fr-FR', { minimumFractionDigits: 1,
   justify-content: center;
   border-right: 2px solid #fff;
 }
-.seg:first-child {
-  border-radius: 6px 0 0 6px;
-}
 .seg:last-of-type {
-  border-radius: 0 6px 6px 0;
   border-right: none;
 }
 .val {
-  font-size: 22px;
-  font-weight: 650;
+  font-size: 24px;
+  font-weight: 600;
 }
 .obs {
-  background: var(--accent);
+  background: var(--vert-fonce);
   color: #fff;
 }
 .doc {
-  background: var(--accent-moyen);
+  background: var(--vert);
   color: #fff;
 }
 .hyp {
-  background: repeating-linear-gradient(135deg, #e7ebf0 0 10px, #dde2e9 10px 20px);
+  background: var(--vert-clair);
   color: var(--encre);
 }
 .hors {
   position: absolute;
-  left: 2.0%;
+  left: 0;
   top: -30px;
-  font-size: 18px;
-  font-weight: 650;
-  color: var(--accent);
-}
-.legende {
-  display: flex;
-  gap: 40px;
-  margin-left: 190px;
-  font-size: 18px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--vert-fonce);
 }
 .cle {
   display: flex;
+  gap: 40px;
+  margin-left: 210px;
+}
+.cle span {
+  display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 .carre {
-  width: 20px;
-  height: 20px;
-  border-radius: 4px;
+  width: 18px;
+  height: 18px;
   display: inline-block;
+}
+.carre.hyp {
+  border: 1px solid var(--filet);
+}
+b {
+  color: var(--encre);
 }
 </style>

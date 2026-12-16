@@ -1,14 +1,15 @@
 ---
 theme: default
-title: Soutenance du stage d'application
-info: Chaîne de données décisionnelle pour le Service d'Accueil et d'Admission, hôpital Sidi Saïd de Meknès
+title: Soutenance du stage d’application
+info: Chaîne de données décisionnelle pour le Service d’Accueil et d’Admission, hôpital Sidi Saïd de Meknès
 aspectRatio: 16/9
 canvasWidth: 1280
 colorSchema: light
 fonts:
-  sans: Inter Variable
+  sans: Fira Sans
+  mono: Fira Mono
   provider: none
-transition: none
+transition: fade
 drawings:
   enabled: false
 download: false
@@ -16,288 +17,401 @@ exportFilename: soutenance
 htmlAttrs:
   lang: fr
 layout: default
-numero: false
+chrome: false
 ---
 
 <PageDeGarde />
 
 <!--
-Bonjour. Je vais vous présenter mon stage d’application, au Service d’Accueil et d’Admission de l’hôpital Sidi Saïd de Meknès : une chaîne de données qui transforme ce que le service saisit en indicateurs.
+Bonjour. Je vais vous présenter mon stage d’application, réalisé cet été au Service d’Accueil et d’Admission de l’hôpital Sidi Saïd de Meknès. Son sujet : une chaîne de données décisionnelle.
 -->
 
 ---
+chrome: false
+---
 
-# Le service d’accueil enregistre chaque patient, de son arrivée à sa facture
+# Plan
 
-<Parcours />
-
-<div class="mention-hopital etq"><ph-buildings class="i" /> Hôpital provincial · 40 lits fonctionnels, selon le recueil statistique 2024 du ministère</div>
+<ol class="plan">
+  <li><span class="n">1</span>Contexte</li>
+  <li><span class="n">2</span>Problématique et objectifs</li>
+  <li><span class="n">3</span>Démarche</li>
+  <li><span class="n">4</span>Réalisation</li>
+  <li><span class="n">5</span>Résultats</li>
+  <li><span class="n">6</span>Conclusion et perspectives</li>
+</ol>
 
 <style>
-.mention-hopital { margin-top: 26px; display: flex; align-items: center; gap: 10px; }
-.mention-hopital .i { font-size: 22px; color: var(--accent); }
+.plan { list-style: none; margin: auto; padding: 0 0 0 36px; display: flex; flex-direction: column; gap: 24px; border-left: 2px solid var(--vert); }
+.plan li { display: flex; align-items: baseline; gap: 28px; font-size: 32px; line-height: 1.2; }
+.plan .n { width: 32px; text-align: right; font-weight: 600; color: var(--vert); font-variant-numeric: tabular-nums; }
 </style>
 
 <!--
-Commençons par le service lui-même. Le Service d’Accueil et d’Admission est la porte d’entrée administrative de l’hôpital. Un patient y arrive par deux voies : un rendez-vous, c’est la voie programmée, ou les urgences. Viennent ensuite une consultation ou un séjour, puis une facture. Si la facture reste impayée, elle devient une créance, et une créance appelle une relance. À chacun de ces moments, un agent du service saisit une information dans le logiciel. C’est un hôpital provincial, avec quarante lits en service. Retenez ceci : toute l’activité laisse une trace ici. La question est de savoir ce qu’on peut en tirer.
+Je suivrai six parties : le contexte, la problématique et mes objectifs, la démarche, la réalisation technique, les résultats, et pour finir le bilan et les perspectives.
 -->
 
 ---
+partie: 1
+---
 
-# Le service doit produire des statistiques, mais deux obstacles l’en empêchent
+# L’organisme d’accueil
 
-<div class="devoir schema">
-  <div class="d"><ph-scroll class="i" /><div><div class="t">Mission 5 : établir les statistiques</div><div class="etq">règlement intérieur des hôpitaux, article 35</div></div></div>
-  <div class="d"><ph-list-numbers class="i" /><div><div class="t">16 rubriques attendues</div><div class="etq">nomenclature statistique nationale</div></div></div>
+<div class="corps deux-col c3">
+  <Organigramme />
+  <dl class="faits">
+    <dt>Hôpital provincial</dt><dd>région Fès-Meknès</dd>
+    <dt>40 lits fonctionnels</dt><dd>recueil statistique 2024 du ministère</dd>
+    <dt>Rénové en 2019</dt><dd>avec la création d’un pôle Mère-Enfant</dd>
+    <dt>Aucune activité chirurgicale</dt><dd>aucune intervention au recueil statistique</dd>
+  </dl>
 </div>
 
-<div class="obstacles schema">
-  <div class="carte o">
-    <ph-lock-key class="i" />
-    <div><div class="t">Données de santé confidentielles</div><div class="etq">aucune donnée réelle accessible, même anonymisée</div></div>
+<style>
+.c3 { display: grid; grid-template-columns: 700px 1fr; gap: 56px; align-items: center; }
+.faits { margin: 0; }
+.faits dt { font-size: 26px; font-weight: 600; padding-top: 14px; border-top: 1px solid var(--filet); }
+.faits dt:first-child { border-top: none; padding-top: 0; }
+.faits dd { margin: 2px 0 14px; font-size: 20px; color: var(--gris); }
+</style>
+
+<!--
+Commençons par le contexte. L’hôpital Sidi Saïd est un hôpital provincial de la région Fès-Meknès. Il dépend du centre hospitalier préfectoral Mohammed V, dont il est l’une des cinq structures. Le recueil statistique du ministère lui attribue quarante lits fonctionnels en 2024. Il a été rénové en 2019 et n’a aucune activité chirurgicale. Mon stage s’est déroulé dans un service que tout patient traverse : le Service d’Accueil et d’Admission.
+-->
+
+---
+partie: 1
+---
+
+# Le Service d’Accueil et d’Admission
+
+<div class="corps c4">
+  <div>
+    <div class="st">Ses 9 missions <span class="legende">(règlement intérieur, article 35)</span></div>
+    <ol class="missions">
+      <li>Accueil et orientation des patients</li>
+      <li>Admissions, sorties et rendez-vous</li>
+      <li>Effectifs et mouvements des patients</li>
+      <li>Actes médicaux légaux et morgue</li>
+      <li class="m">Statistiques et information hospitalière</li>
+      <li class="m">Facturation des prestations</li>
+      <li>Communication interne et externe</li>
+      <li>Assistance sociale aux patients</li>
+      <li>Archives et dossiers des patients</li>
+    </ol>
   </div>
-  <div class="carte o">
-    <ph-question class="i" />
-    <div><div class="t">Aucune structure de données publiée</div><div class="etq">l’outil de statistiques du logiciel n’a pas été observé</div></div>
+  <div>
+    <div class="st">Son logiciel, Hosix.NET <span class="legende">(5 profils)</span></div>
+    <ul class="profils">
+      <li class="obs"><span class="mono">MSM - GESTION DE RDV</span><span class="vert">observé au poste, le 28 juillet 2026</span></li>
+      <li><span class="mono">MSM - FACTURATION SAA</span></li>
+      <li><span class="mono">MSM - RECOUVREMENT</span></li>
+      <li><span class="mono">MSM - URGENCE</span></li>
+      <li><span class="mono">MSM RAPPORTS ET STATISTIQUES</span><span class="brique">non observé</span></li>
+    </ul>
+    <p class="legende">Les autres profils exigent des habilitations qu’un stagiaire ne reçoit pas.</p>
   </div>
 </div>
 
-<div class="problematique">
-  <div class="kicker">Problématique</div>
-  <p>À partir des seules données que le service saisit, une chaîne de traitement peut-elle produire les indicateurs que la réglementation attend ?</p>
+<style>
+.c4 { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-content: center; }
+.c4 .st { font-size: 26px; font-weight: 600; margin-bottom: 14px; }
+.missions { margin: 0; padding-left: 34px; font-size: 24px; line-height: 1.32; }
+.missions li::marker { color: var(--gris); font-variant-numeric: tabular-nums; }
+.missions li.m { color: var(--vert); font-weight: 600; }
+.missions li.m::marker { color: var(--vert); }
+.profils { list-style: none; margin: 0 0 16px; padding: 0; }
+.profils li { display: flex; flex-direction: column; padding: 6px 0 6px 16px; border-left: 3px solid var(--filet); margin-bottom: 6px; }
+.profils li.obs { border-left-color: var(--vert); }
+.profils .mono { font-size: 21px; }
+.profils li span:not(.mono) { font-size: 18px; }
+</style>
+
+<!--
+Ce service a neuf missions, fixées par l’article 35 du règlement intérieur des hôpitaux. Deux m’intéressent : la cinquième, établir les statistiques, et la sixième, la facturation, car c’est là que naît la donnée. Le service travaille sur le logiciel Hosix.NET, découpé en cinq profils. Comme stagiaire, je n’avais accès qu’à un seul : la gestion des rendez-vous. C’est celui que j’ai observé au poste, le 28 juillet, champ par champ. Les quatre autres profils, dont celui des statistiques, sont restés hors de ma portée.
+-->
+
+---
+partie: 2
+clicks: 3
+---
+
+# Besoin et contraintes
+
+<div class="corps c5">
+  <div v-click class="rang">
+    <div class="lib vert">Le besoin</div>
+    <div>
+      <p>Un tableau de bord, demandé par le cahier de charges.</p>
+      <p class="legende">Mission 5 du service : établir les statistiques. La nomenclature nationale attend 16 rubriques.</p>
+    </div>
+  </div>
+  <div v-click class="rang">
+    <div class="lib brique">Aucune donnée réelle</div>
+    <div>
+      <p>Les données de santé sont confidentielles.</p>
+      <p class="legende">Aucun extrait ne peut sortir de l’hôpital, même anonymisé.</p>
+    </div>
+  </div>
+  <div v-click class="rang">
+    <div class="lib brique">Aucune structure publiée</div>
+    <div>
+      <p>L’éditeur ne décrit aucun schéma de données.</p>
+      <p class="legende">Le profil des rapports et statistiques n’a pas été observé.</p>
+    </div>
+  </div>
 </div>
 
 <style>
-.devoir { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 22px; }
-.devoir .d { display: flex; gap: 14px; align-items: center; }
-.devoir .i { font-size: 34px; color: var(--accent); flex: none; }
-.devoir .t, .obstacles .t { font-size: 23px; font-weight: 650; }
-.obstacles { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 26px; }
-.obstacles .o { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; }
-.obstacles .i { font-size: 38px; color: var(--accent); flex: none; }
-.problematique { border-left: 4px solid var(--accent); padding: 14px 22px; background: var(--accent-pale); border-radius: 0 10px 10px 0; }
-.problematique p { font-size: 25px; font-weight: 600; line-height: 1.35; }
+.c5 { display: flex; flex-direction: column; justify-content: center; }
+.c5 .rang { display: grid; grid-template-columns: 330px 1fr; gap: 32px; padding: 26px 0; border-top: 1px solid var(--filet); }
+.c5 .rang:last-child { border-bottom: 1px solid var(--filet); }
+.c5 .lib { font-size: 26px; font-weight: 600; }
+.c5 p { font-size: 26px; }
+.c5 p.legende { font-size: 20px; margin-top: 6px; }
 </style>
 
 <!--
-Ce service a justement une obligation. Le règlement intérieur des hôpitaux lui confie, parmi ses neuf missions, celle d’établir les statistiques. Et la nomenclature nationale attend de chaque établissement seize rubriques précises : admissions, durée de séjour, passages aux urgences. Deux obstacles se sont présentés. D’abord, les données de santé sont confidentielles : aucune donnée réelle ne pouvait sortir de l’hôpital, même anonymisée. Ensuite, l’éditeur du logiciel ne publie aucune structure de données, et le profil réservé aux statistiques demande une habilitation que je n’avais pas. D’où la question de mon travail : à partir des seules données que le service saisit, une chaîne de traitement peut-elle produire les indicateurs attendus ? Voyons comment je l’ai abordée.
+Ce contexte crée un besoin, et deux contraintes.
+
+[click] Le besoin : le cahier de charges demande un tableau de bord. Le service doit établir les statistiques, et la nomenclature nationale attend seize rubriques.
+
+[click] Première contrainte : les données de santé sont confidentielles. Aucune donnée réelle ne pouvait sortir de l’hôpital, même anonymisée.
+
+[click] Deuxième contrainte : l’éditeur ne publie aucune structure de données, et le profil consacré aux statistiques demande une habilitation que je n’avais pas. Il fallait donc travailler sans données, et sans plan des données.
 -->
 
 ---
-
-# La démarche : observer, reproduire, construire, vérifier
-
-<Demarche />
-
-<div class="etq phases-note"><ph-calendar-blank class="i" /> 7 phases, de juillet à août 2026 · détail en annexe</div>
-
-<style>
-.phases-note { margin-top: 40px; display: flex; align-items: center; gap: 10px; }
-.phases-note .i { font-size: 22px; color: var(--accent); }
-</style>
-
-<!--
-J’ai procédé en quatre temps. Observer d’abord : le 28 juillet, sur un poste du service, j’ai relevé quatre écrans, champ par champ, soit 143 éléments. Reproduire ensuite : à partir de cette structure, j’ai écrit un programme qui génère deux ans et demi d’activité, 912 jours. Construire : une chaîne de traitement qui tourne chaque jour, en douze tâches. Enfin vérifier et restituer : chaque indicateur est contrôlé avant d’être affiché sur un tableau de bord, qui en compte quarante. L’ordre compte : j’ai commencé par le service et non par la technique, pour que le modèle colle à ce qui est réellement saisi. Le détail des sept phases est en annexe.
--->
-
+partie: 2
 ---
 
-# Les données sont générées, mais leur structure vient du terrain
+# Problématique et objectifs
 
-<Provenance />
-
-<div class="appuis">
-  <div><ph-book-open class="i" /><p>Volumes calés sur le recueil statistique 2024 du ministère.</p></div>
-  <div><ph-bug class="i" /><p>Défauts ajoutés exprès, doublons et champs vides : la bonne réponse est connue, la chaîne peut être évaluée.</p></div>
+<div class="corps c6">
+  <p class="question">À partir des seules données que le service saisit, une chaîne de traitement peut-elle produire les indicateurs que la réglementation attend&#8239;?</p>
+  <ol class="objectifs">
+    <li>Documenter la source : relever chaque champ vu à l’écran.</li>
+    <li>Construire la chaîne : des fichiers bruts aux tables d’analyse.</li>
+    <li>Restituer : un tableau de bord pour le responsable du service.</li>
+    <li>Dire, pour chaque résultat, ce qu’il prouve et ce qu’il ne prouve pas.</li>
+  </ol>
 </div>
 
 <style>
-.appuis { margin-top: 40px; display: flex; flex-direction: column; gap: 14px; }
-.appuis div { display: flex; gap: 14px; align-items: center; }
-.appuis .i { font-size: 30px; color: var(--accent); flex: none; }
+.c6 { justify-content: space-evenly; }
+.c6 .question { font-size: 30px; font-weight: 600; text-align: center; line-height: 1.35; padding: 22px 60px; border-top: 2px solid var(--vert); border-bottom: 2px solid var(--vert); text-wrap: balance; }
+.objectifs { margin: 0; padding-left: 40px; font-size: 25px; line-height: 1.6; }
+.objectifs li::marker { color: var(--vert); font-weight: 600; }
 </style>
 
 <!--
-Une question vient naturellement : si les données sont inventées, que valent-elles ? Leur structure vient du terrain. Sur 175 colonnes, près de la moitié ont été vues à l’écran, 41 % viennent d’un document, et 13 % seulement sont supposées. Pour les valeurs, c’est l’inverse : très peu sont observées, la plupart sont des hypothèses, et je le dis clairement. Les volumes, eux, sont calés sur le recueil statistique 2024 du ministère, où l’hôpital figure avec ses quarante lits et ses 1 197 admissions. Enfin, j’ai ajouté exprès des défauts : des doublons, des champs vides, des dates fausses. Comme je les connais, je peux vérifier si la chaîne les retrouve. C’est tout l’intérêt.
+D’où ma question : à partir des seules données que le service saisit, une chaîne de traitement peut-elle produire les indicateurs que la réglementation attend ? Pour y répondre, je me suis fixé quatre objectifs : documenter la source, construire la chaîne, restituer les résultats, et dire honnêtement ce que chaque résultat prouve. Le plus souvent, avec des données générées, il prouve seulement que le calcul est juste.
 -->
 
 ---
+partie: 3
+---
+
+# Planification
+
+<div class="corps c7">
+  <Gantt />
+  <p class="phrase">Le travail a commencé par le service, et non par la technique.</p>
+</div>
+
+<style>
+.c7 { justify-content: center; gap: 26px; }
+.c7 .phrase { font-size: 24px; }
+</style>
+
+<!--
+Voici comment le temps s’est réparti, sur les semaines 30 à 36. J’ai commencé par le service, pas par la technique : comprendre et relever les écrans, avec l’observation au poste le 28 juillet. Les autres phases se sont ensuite menées en parallèle, de la semaine 32 à la 34. Une relecture critique, que je n’avais pas prévue, s’est intercalée entre la construction et la rédaction. Elle a coûté du temps, mais elle a corrigé des erreurs avant la remise. Et je le reconnais : la rédaction aurait dû être répartie sur tout le projet.
+-->
+
+---
+partie: 3
+---
+
+# Des données générées, mais fondées
+
+<div class="corps c8">
+  <Provenance />
+  <p class="lecture">La structure vient surtout du terrain ; les valeurs, surtout d’hypothèses.</p>
+  <div class="appuis">
+    <p>Les volumes sont calés sur le recueil statistique 2024 du ministère.</p>
+    <p>Des défauts sont ajoutés exprès, doublons et champs vides : la bonne réponse est connue, la chaîne peut être évaluée.</p>
+  </div>
+</div>
+
+<style>
+.c8 { justify-content: center; gap: 26px; }
+.c8 .lecture { font-size: 26px; font-weight: 600; }
+.c8 .appuis { border-top: 1px solid var(--filet); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+.c8 .appuis p { font-size: 24px; }
+</style>
+
+<!--
+Sans données réelles, j’ai donc généré un jeu de données. Mais il n’est pas inventé au hasard. Sa structure vient du terrain : près de la moitié des colonnes ont été vues à l’écran, et 41 % viennent d’un document. Les valeurs, elles, sont surtout des hypothèses, et je l’assume. Les volumes sont calés sur le recueil 2024 du ministère : quarante lits, 1 197 admissions. Enfin, j’ai ajouté exprès des défauts, comme des doublons ou des champs vides. Je connais donc la bonne réponse, et je peux vérifier si la chaîne la retrouve.
+-->
+
+---
+partie: 4
 clicks: 5
 ---
 
-# Chaque jour, la chaîne transforme des fichiers bruts en indicateurs fiables
+# Architecture de la chaîne
 
-<Chaine />
+<div class="corps"><Chaine /></div>
 
 <!--
-Voici le cœur du travail. Imaginez un centre de tri du courrier. Chaque matin, les fichiers de la veille arrivent : c’est Recevoir.
+Passons à la réalisation. Imaginez un centre de tri du courrier. Chaque jour, les fichiers extraits arrivent : c’est recevoir.
 
-[click] Puis je contrôle chaque ligne : une date impossible, un âge incohérent, et la ligne est mise de côté avec son motif, comme une lettre mal adressée qu’on range à part. Rien n’est corrigé en silence. Sur toute la période, 106 lignes ont été mises de côté, sur plus de 346 000.
+[click] Un chargeur écrit en Python les dépose dans une base PostgreSQL. Chaque ligne y est contrôlée : une date impossible, et la ligne part en quarantaine avec son motif, comme une lettre mal adressée qu’on range à part. Rien n’est corrigé en silence.
 
-[click] Ensuite j’organise : passages, rendez-vous, factures sont rangés avec leur contexte, prêts à être comptés. C’est un schéma en étoile : l’événement au centre et, autour, qui, quand, où.
+[click] Ensuite, les modèles dbt organisent les données : d’abord une couche propre, puis un schéma en étoile, chaque événement au centre et son contexte autour.
 
-[click] Puis je relie : je retrouve les dossiers qui appartiennent à une même personne. J’y reviens dans un instant.
+[click] Puis la chaîne relie les dossiers d’une même personne, avec Splink, sur DuckDB.
 
-[click] Enfin j’affiche, sur un tableau de bord.
+[click] Enfin, Streamlit affiche le tableau de bord.
 
-[click] Tout cela s’exécute automatiquement, chaque jour. Si un fichier est rechargé, la journée est remplacée, jamais comptée deux fois. Les outils sont en bas, en petit : des outils libres et standards.
+[click] Le tout est orchestré par Airflow, en douze tâches, chaque jour, dans des conteneurs Docker. Si un fichier est rechargé, la journée est remplacée, jamais comptée deux fois. Chaque outil a été choisi pour une propriété dont la chaîne a besoin.
 -->
 
 ---
+partie: 4
+clicks: 3
+---
+
+# Les doublons d’identité
+
+<div class="corps"><Doublons /></div>
+
+<!--
+Arrêtons-nous sur l’étape relier.
+
+[click] Voici la fiche d’un patient fictif.
+
+[click] Et voici une deuxième fiche, pour la même personne. C’est comme deux dossiers papier de la même personne, rangés dans deux tiroirs différents : même nom, même date de naissance, même téléphone, mais le prénom est écrit autrement et la pièce d’identité manque. Pour un agent, c’est évident. Pour une comparaison exacte, ce sont deux inconnus.
+
+[click] Sur les 991 doublons ajoutés à mon jeu, la comparaison exacte obtient 91 %. La méthode probabiliste, qui additionne les indices champ par champ, atteint 100 %, sans fusion à tort. Pour rester rapide, elle ne compare que 5 014 paires, au lieu de 333 millions. Attention : c’est démontré sur mes données générées.
+-->
+
+---
+partie: 4
+---
+
+# La vérification des indicateurs
+
+<div class="corps"><Verification /></div>
+
+<!--
+Un indicateur doit aussi être juste. Un exemple : le taux de rotation des lits a longtemps affiché 74,5. Un contrôle indépendant l’a confronté aux valeurs publiées par le ministère. L’écart valait 2,5, exactement la durée de la période en années : la page n’annualisait pas. Une fois corrigé, il vaut 29,8, pour 29,9 publié. Aujourd’hui, les quatre indicateurs réglementaires sont à moins de 3 % des valeurs publiées. Mais je reste prudent : mes volumes sont calés sur cette même publication. L’accord prouve que le calcul est juste, pas que l’hôpital fonctionne ainsi.
+-->
+
+---
+partie: 5
 clicks: 2
 ---
 
-# Une même personne peut avoir plusieurs dossiers
+# Le tableau de bord
 
-<Doublons />
+<div class="corps"><Scenario /></div>
 
 <!--
-Pourquoi relier les dossiers ? Parce qu’une même personne peut en avoir plusieurs. Voici deux fiches fictives : même nom, même date de naissance, même téléphone, mais le prénom est écrit autrement et la pièce d’identité manque d’un côté. Pour un agent, c’est la même personne. Pour une comparaison exacte, ce sont deux inconnus.
+Venons-en aux résultats. Le tableau de bord sert le responsable du service. Prenons une vraie question : faut-il ouvrir des créneaux de rendez-vous ? Il ouvre d’abord la page Activité, pour voir si l’activité programmée monte.
 
-[click] Comparer toutes les fiches deux à deux ferait plus de 333 millions de paires. Je ne compare que celles qui se ressemblent déjà : environ cinq mille.
+[click] Puis la page Rendez-vous, que vous voyez ici : délai d’obtention et taux d’absence, par spécialité. Un délai long avec peu d’absences appelle des créneaux. Beaucoup d’absences appellent d’abord un rappel des patients. Cette capture porte sur le premier semestre 2025.
 
-[click] La comparaison exacte obtient un score de 91 %. La méthode probabiliste additionne les indices, comme un facteur qui reconnaît une adresse mal écrite : elle retrouve les 991 doublons, sans aucune erreur. Attention : c’est démontré sur mes données, pas sur des données réelles.
+[click] Enfin, la page Données lui permet d’extraire la sélection. Au total, neuf pages et quarante indicateurs, chacun avec sa définition.
 -->
 
 ---
-
-# Chaque indicateur est vérifié avant d’être affiché
-
-<Verification />
-
-<!--
-Un chiffre affiché doit être juste. Exemple : le taux de rotation des lits a longtemps affiché 74,5. Un contrôle indépendant, qui confronte la page aux valeurs publiées, a révélé l’écart : un facteur 2,5, exactement la durée de la période en années. La page n’annualisait pas. Une fois corrigé, il vaut 29,8, pour 29,9 publié. Aujourd’hui, les quatre indicateurs réglementaires restent à moins de 3 % des valeurs publiées. Je reste honnête sur leur portée : mes volumes sont calés sur cette même publication, donc l’accord prouve que le calcul est juste, pas que l’hôpital fonctionne ainsi. Au total, 80 fichiers de contrôle surveillent la chaîne.
--->
-
----
-clicks: 2
+partie: 5
 ---
 
-# Le tableau de bord répond à une question de gestion en trois écrans
+# L’analyse de l’activité
 
-<Scenario />
-
-<!--
-Comment le responsable du service s’en sert-il ? Prenons une vraie question : faut-il ouvrir des créneaux de rendez-vous ? Il ouvre d’abord la page Activité, qui montre si l’activité programmée monte ou baisse sur la période choisie. La barre latérale sépare le pilotage du service de l’évaluation de la chaîne.
-
-[click] Il passe ensuite à la page Rendez-vous : délai d’obtention et taux d’absence, par spécialité. Un délai qui s’allonge avec peu d’absences appelle des créneaux en plus. Des absences nombreuses appellent d’abord un rappel des patients. Cette capture porte sur le premier semestre 2025.
-
-[click] Enfin, la page Données lui permet d’extraire la sélection, pour appuyer sa décision. Le tableau de bord compte neuf pages et quarante indicateurs, chacun avec sa définition et la décision qu’il sert.
--->
-
----
-
-# Ce que la chaîne permet de mesurer
-
-<div class="tuiles-tete"><Etat etat="genere" texte="Illustratif — données générées" /></div>
-
-<div class="tuiles schema">
-  <div class="carte tuile">
-    <div class="tt"><ph-calendar-check class="i" /> <span>Délai d’obtention d’un rendez&#8209;vous</span></div>
-    <div class="duo">
-      <div><div class="v chiffre">43 j</div><div class="etq">ophtalmologie</div></div>
-      <div><div class="v chiffre leger">5 j</div><div class="etq">médecine générale</div></div>
-    </div>
-    <div class="etq bas">délai médian</div>
-  </div>
-  <div class="carte tuile">
-    <div class="tt"><ph-first-aid-kit class="i" /> Urgences</div>
-    <div class="duo">
-      <div><div class="v chiffre">30</div><div class="etq">passages par jour</div></div>
-      <div><div class="v chiffre leger">62,7 %</div><div class="etq">aux 2 niveaux de tri les moins graves</div></div>
-    </div>
-  </div>
-  <div class="carte tuile">
-    <div class="tt"><ph-coins class="i" /> Recouvrement des créances</div>
-    <div class="v chiffre">21,6 %</div>
-    <div class="etq">du montant des créances recouvré</div>
-  </div>
-</div>
-
-<div class="bande-verte">
-  <Etat etat="observe" />
-  <p>Une annulation n’est pas une absence : deux informations distinctes dans le logiciel.</p>
+<div class="corps c13">
+  <Delais />
+  <p class="avert">Chiffres issus des données générées : ils montrent ce que la chaîne sait mesurer.</p>
+  <p class="fait"><span class="vert">Fait observé dans le logiciel :</span> une annulation n’est pas une absence.</p>
 </div>
 
 <style>
-.tuiles-tete { margin: -14px 0 16px; }
-.tuiles { display: grid; grid-template-columns: 1.15fr 1.15fr 0.9fr; gap: 22px; }
-.tuile { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
-.tuile .tt { display: flex; align-items: flex-start; gap: 10px; font-size: 20px; font-weight: 650; min-height: 54px; line-height: 1.3; }
-.tuile .tt .i { margin-top: 1px; }
-.tuile .i { font-size: 26px; color: var(--accent); flex: none; }
-.tuile .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.tuile .v { font-size: 48px; font-weight: 750; line-height: 1.05; color: var(--accent); }
-.tuile .v.leger { color: var(--encre); }
-.tuile .bas { margin-top: auto; }
-.bande-verte { margin-top: 26px; display: flex; align-items: center; gap: 18px; padding: 16px 20px; border-radius: 10px; background: var(--vert-pale); border-left: 5px solid var(--vert); }
-.bande-verte p { font-size: 23px; font-weight: 600; }
+.c13 { justify-content: center; gap: 20px; }
+.c13 .avert { font-size: 22px; color: var(--gris); }
+.c13 .fait { font-size: 26px; font-weight: 600; padding-top: 18px; border-top: 2px solid var(--vert); }
 </style>
 
 <!--
-Que permet de mesurer cette chaîne ? Trois exemples, illustratifs, car les données sont générées. Le délai d’obtention d’un rendez-vous : en médiane, 43 jours en ophtalmologie contre 5 en médecine générale. Les urgences : trente passages par jour, dont près des deux tiers relèvent des deux niveaux de tri les moins graves. Le recouvrement : à peine plus d’un cinquième du montant des créances est recouvré, alors que 84 % du montant facturé est encaissé : un taux se lit toujours avec sa population. Ces chiffres montrent que la chaîne sait calculer, pas ce que vit l’hôpital. Un seul résultat porte sur le service réel, et il vient de l’observation : dans le logiciel, une annulation et une absence sont deux choses distinctes. L’annulation libère le créneau, l’absence le perd. Elles appellent des remèdes différents.
+Que permet de mesurer la chaîne ? Un exemple : le délai médian pour obtenir un rendez-vous. Il va de 5 jours en médecine générale à 43 jours en ophtalmologie. Mais attention : ces chiffres viennent de mes données générées. Ils montrent ce que la chaîne sait mesurer, pas ce que vit l’hôpital. Un seul résultat porte sur le service réel, et il vient de l’observation : dans le logiciel, une annulation n’est pas une absence. L’annulation laisse le temps de réaffecter le créneau, l’absence le perd. Les deux appellent donc des remèdes différents : un rappel pour les absences, une réaffectation rapide pour les annulations.
 -->
 
 ---
+partie: 5
+---
 
-# Cinq recommandations, chacune reliée à un indicateur
+# Recommandations
 
-<div class="recos schema">
-  <div class="r"><ph-phone-call class="i" /><p>Rappeler les patients aux délais longs</p><span class="etq">délai et absences, par spécialité</span></div>
-  <div class="r"><ph-arrows-split class="i" /><p>Filière courte pour les urgences peu graves</p><span class="etq">délai de prise en charge, par niveau de tri</span></div>
-  <div class="r"><ph-receipt class="i" /><p>Relancer d’abord les créances anciennes</p><span class="etq">taux de recouvrement, ancienneté du restant dû</span></div>
-  <div class="r"><ph-identification-card class="i" /><p>Fiabiliser l’identité dès la création</p><span class="etq">doublons détectés, champs renseignés</span></div>
-  <div class="r"><ph-stethoscope class="i" /><p>Ajouter le référentiel des médecins</p><span class="etq">débloque la rubrique « consultations par médecin »</span></div>
+<div class="corps c14">
+<table class="recos">
+  <thead><tr><th>Recommandation</th><th>Indicateur qui la suit</th></tr></thead>
+  <tbody>
+    <tr><td>Rappeler les patients, d’abord dans les spécialités aux délais longs</td><td>délai et taux d’absence par spécialité</td></tr>
+    <tr><td>Ouvrir une filière courte pour les urgences les moins graves</td><td>délai de prise en charge par niveau de tri</td></tr>
+    <tr><td>Relancer d’abord les créances les plus anciennes</td><td>taux de recouvrement, ancienneté du restant dû</td></tr>
+    <tr><td>Fiabiliser l’identité dès la création du dossier</td><td>groupes de doublons, taux de renseignement</td></tr>
+    <tr><td>Ajouter le référentiel des médecins</td><td>rubrique « consultations par médecin » débloquée</td></tr>
+  </tbody>
+</table>
 </div>
 
 <style>
-.recos { display: flex; flex-direction: column; }
-.recos .r { display: grid; grid-template-columns: 48px 1fr 470px; align-items: center; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--gris-filet); }
-.recos .r:first-child { border-top: 1px solid var(--gris-filet); }
-.recos .i { font-size: 32px; color: var(--accent); }
-.recos p { font-size: 24px; font-weight: 600; }
-.recos .etq { display: flex; align-items: center; }
-.recos .etq::before { content: '→'; margin-right: 10px; color: var(--accent); }
+.c14 { justify-content: center; }
+.recos { width: 100%; border-collapse: collapse; }
+.recos th { text-align: left; font-size: 20px; font-weight: 400; color: var(--gris); padding: 0 16px 10px 0; border-bottom: 1.5px solid var(--encre); }
+.recos td { font-size: 24px; padding: 16px 16px 16px 0; border-bottom: 1px solid var(--filet); vertical-align: top; }
+.recos td:first-child { width: 58%; font-weight: 600; }
+.recos td:last-child { color: var(--vert-fonce); }
 </style>
 
 <!--
-De là, cinq recommandations, chacune reliée à un indicateur qui en mesurera l’effet. Rappeler les patients dont le rendez-vous approche, d’abord dans les spécialités aux délais les plus longs : la fiche patient porte déjà des cases d’avertissement par SMS. Ouvrir une filière courte pour les deux niveaux de tri les moins graves. Relancer d’abord les créances les plus anciennes. Fiabiliser l’identité au moment même où le dossier est créé, avec la recherche par ressemblance que le logiciel propose déjà. Et ajouter le référentiel des médecins, qui débloquerait une rubrique nationale.
+De là, cinq recommandations, chacune suivie par un indicateur. Rappeler les patients, d’abord dans les spécialités aux délais les plus longs. Ouvrir une filière courte pour les urgences les moins graves. Relancer d’abord les créances les plus anciennes. Fiabiliser l’identité dès la création du dossier, avec la recherche par ressemblance que le logiciel propose déjà. Et ajouter le référentiel des médecins, qui débloquerait une rubrique nationale. Une fois branchés sur des données réelles, ces indicateurs mesureraient l’effet de chaque action.
 -->
 
 ---
+partie: 6
+---
 
-# Bilan : une chaîne prête, des conditions pour passer au réel
+# Bilan et perspectives
 
-<div class="bilan schema">
-  <div class="colonne">
-    <div class="kicker">Livré</div>
-    <div class="l"><ph-check-circle class="i" /><p>Chaîne complète, automatisée et vérifiée</p></div>
-    <div class="l"><ph-check-circle class="i" /><p><strong>10 des 16</strong> rubriques nationales calculables</p></div>
-    <div class="l"><ph-check-circle class="i" /><p>Tableau de bord pour le responsable</p></div>
+<div class="corps c15">
+  <div>
+    <div class="st">Bilan</div>
+    <p>Une chaîne complète, automatisée et vérifiée.</p>
+    <p>10 des 16 rubriques nationales calculables.</p>
+    <p>Un tableau de bord pour le responsable du service.</p>
   </div>
-  <div class="colonne droite">
-    <div class="kicker">Pour passer au réel</div>
-    <div class="l"><ph-handshake class="i" /><p>Convention d’accès aux données</p></div>
-    <div class="l"><ph-arrows-clockwise class="i" /><p>Extraction périodique des données</p></div>
-    <div class="l"><ph-plus-square class="i" /><p>Ajout des 3 champs manquants</p></div>
+  <div>
+    <div class="st">Perspectives</div>
+    <p>Une convention d’accès aux données réelles.</p>
+    <p>Une extraction périodique depuis le logiciel.</p>
+    <p>L’ajout des 3 champs manquants.</p>
   </div>
 </div>
 
 <style>
-.bilan { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 10px; }
-.bilan .colonne { display: flex; flex-direction: column; gap: 22px; padding: 26px 28px; border-radius: 12px; border: 1.5px solid var(--gris-filet); }
-.bilan .droite { background: var(--gris-fond); }
-.bilan .l { display: flex; align-items: center; gap: 16px; }
-.bilan .i { font-size: 34px; color: var(--accent); flex: none; }
-.bilan p { font-size: 24px; }
+.c15 { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-content: center; }
+.c15 .st { font-size: 28px; font-weight: 600; color: var(--vert); padding-bottom: 12px; margin-bottom: 8px; border-bottom: 2px solid var(--vert); }
+.c15 p { font-size: 26px; padding: 14px 0; border-bottom: 1px solid var(--filet); }
 </style>
 
 <!--
-Pour conclure. Ce qui est livré : une chaîne complète, automatisée et vérifiée, qui calcule dix des seize rubriques nationales et nomme le champ qui manque aux autres ; et un tableau de bord pensé pour le responsable du service. Pour passer aux données réelles, trois conditions : une convention d’accès aux données, que la confidentialité impose ; une extraction périodique depuis le logiciel ; et l’ajout des trois champs manquants. Ce stage m’a surtout appris qu’un champ renseigné n’est pas forcément un champ juste, et qu’il faut toujours séparer ce que l’on démontre de ce que l’on établit.
+Pour conclure. Ce qui est livré : une chaîne complète, automatisée et vérifiée, dix des seize rubriques nationales calculables, et un tableau de bord pour le responsable. Pour passer aux données réelles, il faudrait trois choses : une convention d’accès aux données, une extraction périodique depuis le logiciel, et l’ajout des trois champs manquants. Ce stage m’a surtout appris qu’un champ renseigné n’est pas forcément un champ juste, et qu’il faut toujours séparer ce que l’on démontre de ce que l’on établit.
 -->
 
 ---
-numero: false
+chrome: false
 ---
 
 <Merci />
@@ -310,8 +424,6 @@ Je vous remercie de votre attention. Je suis prêt à répondre à vos questions
 annexe: A1
 class: annexe
 ---
-
-<div class="kicker">Annexe A1 · Architecture</div>
 
 # Sept couches, et aucune ne corrige la précédente
 
@@ -326,8 +438,6 @@ annexe: A2
 class: annexe
 ---
 
-<div class="kicker">Annexe A2 · Orchestration</div>
-
 # Douze tâches quotidiennes, rejouables sans doublon
 
 <Taches />
@@ -341,8 +451,6 @@ annexe: A3
 class: annexe
 ---
 
-<div class="kicker">Annexe A3 · Modèle analytique</div>
-
 # Un schéma en étoile : six faits, six dimensions
 
 <Etoile />
@@ -355,8 +463,6 @@ Question probable : pourquoi historiser le patient ? Pour qu’un passage de j
 annexe: A4
 class: annexe
 ---
-
-<div class="kicker">Annexe A4 · Rapprochement d’identités</div>
 
 # Un score parfait, qui dépend en partie du jeu de données
 
@@ -409,8 +515,6 @@ annexe: A5
 class: annexe
 ---
 
-<div class="kicker">Annexe A5 · Méthodologie</div>
-
 # Sept phases, ordonnées par leurs dépendances
 
 <Phases />
@@ -423,8 +527,6 @@ Question probable : comment le travail a-t-il été organisé ? En sept phases
 annexe: A6
 class: annexe
 ---
-
-<div class="kicker">Annexe A6 · Nomenclature nationale</div>
 
 # Sur 16 rubriques attendues, 10 sont calculables
 
@@ -475,8 +577,6 @@ annexe: A7
 class: annexe
 ---
 
-<div class="kicker">Annexe A7 · Analyse de sensibilité</div>
-
 # Le volume des urgences est une hypothèse, sans effet sur les taux
 
 <Sensibilite />
@@ -489,8 +589,6 @@ Question probable : d’où viennent les trente passages par jour ? C’est la
 annexe: A8
 class: annexe
 ---
-
-<div class="kicker">Annexe A8 · Outils</div>
 
 # Chaque outil est retenu pour une propriété que la chaîne exerce
 

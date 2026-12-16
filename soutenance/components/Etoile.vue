@@ -81,7 +81,7 @@ const faits = [
   background: var(--accent-pale);
 }
 .code {
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-family: 'Fira Mono', monospace;
   font-size: 17px;
   font-weight: 600;
 }

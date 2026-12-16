@@ -2,133 +2,93 @@
 import { computed } from 'vue'
 import { useSlideContext } from '@slidev/client'
 
-// Section 9.2 du rapport : un scénario en trois pages, révélées une à une.
+// Section 9.2 du rapport : le scénario en trois pages, révélées une à une.
+// La capture montre la page Rendez-vous, recadrée sur le tableau du délai d'obtention.
 const { $clicks } = useSlideContext()
-const etape = computed(() => Math.min($clicks.value, 2))
-
-const pages = [
-  {
-    nom: 'Activité',
-    lit: 'l’activité programmée monte-t-elle ?',
-    src: '/images/page-activite.png', w: 3386, h: 1698,
-    cadre: [0.215, 0, 0.765, 0.745] as [number, number, number, number],
-  },
-  {
-    nom: 'Rendez-vous',
-    lit: 'délai et absences, par spécialité',
-    src: '/images/page-rendez-vous.png', w: 2490, h: 1764,
-    cadre: [0.31, 0.345, 0.69, 0.64] as [number, number, number, number],
-  },
-  {
-    nom: 'Données',
-    lit: 'extraire la sélection pour décider',
-    src: '/images/page-donnees.png', w: 3382, h: 1714,
-    cadre: [0.215, 0, 0.755, 1] as [number, number, number, number],
-  },
+const c = computed(() => $clicks.value)
+const etapes = [
+  ['Page Activité', 'l’activité programmée monte-t-elle sur la période ?'],
+  ['Page Rendez-vous', 'délai d’obtention et taux d’absence, par spécialité'],
+  ['Page Données', 'extraire la sélection pour appuyer la décision'],
 ]
 </script>
 
 <template>
-  <div class="scenario schema">
-    <div class="gauche">
-      <div class="question">
-        <ph-question class="i" />
-        <span>Faut-il ouvrir des créneaux de rendez&#8209;vous ?</span>
-      </div>
-      <ol class="pages">
-        <li v-for="(p, i) in pages" :key="p.nom" :class="{ actif: i === etape, passe: i < etape, avenir: i > etape }">
-          <span class="num">{{ i + 1 }}</span>
+  <div class="scenario">
+    <figure>
+      <Capture src="/images/page-rendez-vous.png" :largeur-img="2490" :hauteur-img="1764" :cadre="[0.31, 0.345, 0.69, 0.64]" alt="Page Rendez-vous du tableau de bord" />
+      <figcaption class="legende">Page Rendez-vous, délai d’obtention par spécialité, sur des données générées.</figcaption>
+    </figure>
+    <div class="droite">
+      <p class="question">Faut-il ouvrir des créneaux de rendez-vous&#8239;?</p>
+      <ol>
+        <li v-for="(e, i) in etapes" :key="i" :class="{ cache: c < i }">
+          <span class="n">{{ i + 1 }}</span>
           <div>
-            <div class="nom">Page {{ p.nom }}</div>
-            <div class="etq">{{ p.lit }}</div>
+            <div class="t">{{ e[0] }}</div>
+            <div class="legende">{{ e[1] }}</div>
           </div>
         </li>
       </ol>
-      <div class="etq bilan">9 pages · 40 indicateurs, chacun avec sa définition et la décision qu’il sert</div>
-    </div>
-    <div class="droite">
-      <template v-for="(p, i) in pages" :key="p.src">
-        <div v-show="i === etape" class="vue">
-          <Capture :src="p.src" :largeur-img="p.w" :hauteur-img="p.h" :cadre="p.cadre" :alt="`Page ${p.nom} du tableau de bord`" />
-          <div class="etq legende">Page {{ p.nom }} — capture du tableau de bord, données générées</div>
-        </div>
-      </template>
+      <p class="bilan">9 pages, 40 indicateurs, chacun avec sa définition et la décision qu’il sert.</p>
     </div>
   </div>
 </template>
 
 <style scoped>
 .scenario {
-  width: 1136px;
+  flex: 1;
   display: grid;
-  grid-template-columns: 372px 1fr;
-  gap: 40px;
-  align-items: start;
+  grid-template-columns: 680px 1fr;
+  gap: 44px;
+  align-items: center;
+}
+figure {
+  margin: 0;
+}
+figcaption {
+  margin-top: 8px;
+}
+:deep(.capture) {
+  border-radius: 2px !important;
+  border: 1px solid var(--filet) !important;
 }
 .question {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  font-size: 23px;
-  font-weight: 650;
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: var(--accent-pale);
-  margin-bottom: 18px;
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 22px;
 }
-.question .i {
-  font-size: 30px;
-  color: var(--accent);
-  flex: none;
-}
-.pages {
+ol {
   list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 18px;
 }
-.pages li {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  padding: 10px 12px;
-  border-radius: 8px;
-  border: 1.5px solid transparent;
-}
-.pages li.actif {
-  border-color: var(--accent);
-}
-.pages li.avenir {
-  opacity: 0.35;
-}
-.num {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
+li {
   display: grid;
-  place-items: center;
-  font-size: 18px;
-  font-weight: 700;
-  flex: none;
+  grid-template-columns: 36px 1fr;
+  gap: 10px;
+  transition: opacity 200ms ease;
 }
-.nom {
-  font-size: 22px;
-  font-weight: 650;
+.n {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--vert);
+}
+.t {
+  font-size: 24px;
+  font-weight: 600;
 }
 .bilan {
-  margin-top: 18px;
+  margin-top: 26px;
   padding-top: 14px;
-  border-top: 1px solid var(--gris-filet);
+  border-top: 1px solid var(--filet);
+  font-size: 20px;
+  color: var(--gris);
 }
-.droite {
-  width: 660px;
-  justify-self: end;
-}
-.legende {
-  margin-top: 8px;
+.cache {
+  opacity: 0;
 }
 </style>

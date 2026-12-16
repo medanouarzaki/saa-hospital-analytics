@@ -49,7 +49,7 @@ const couches = [
   border-radius: 8px;
 }
 .nom {
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-family: 'Fira Mono', monospace;
   font-size: 18px;
   font-weight: 600;
   color: var(--accent);

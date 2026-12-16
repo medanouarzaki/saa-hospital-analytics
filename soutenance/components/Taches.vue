@@ -27,15 +27,15 @@ const taches = [
     </ol>
     <div class="regles">
       <div class="regle">
-        <div class="titre"><ph-arrow-counter-clockwise class="i" /> Idempotence</div>
+        <div class="titre">Idempotence</div>
         <p class="etq">Recharger le fichier du 12 mars supprime d’abord, dans la même transaction, tout ce qui porte cette date, puis insère. La journée est remplacée, jamais dédoublée.</p>
       </div>
       <div class="regle">
-        <div class="titre"><ph-calendar-plus class="i" /> Rattrapage</div>
+        <div class="titre">Rattrapage</div>
         <p class="etq">Les 12, 13 et 14 mars manquent : chargés dans n’importe quel ordre, ils donnent le même état final. Deux contrôles le vérifient.</p>
       </div>
       <div class="regle">
-        <div class="titre"><ph-prohibit class="i" /> Seuil de blocage</div>
+        <div class="titre">Seuil de blocage</div>
         <p class="etq">Un fichier est bloqué au-delà de 0,05 de lignes rejetées et d’au moins 2 rejets ; le cumul de la journée est comparé au même seuil.</p>
       </div>
     </div>
@@ -59,7 +59,8 @@ const taches = [
   grid-template-columns: 36px 1fr auto;
   align-items: baseline;
   gap: 10px;
-  padding: 4px 0;
+  padding: 2px 0;
+  line-height: 1.25;
   border-bottom: 1px solid var(--gris-filet);
 }
 .n {

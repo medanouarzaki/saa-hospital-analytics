@@ -1,29 +1,40 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useSlideContext } from '@slidev/client'
+import { useNav, useSlideContext } from '@slidev/client'
+import { auteur } from './identite'
 
-// Numéro discret en bas à droite. La page de garde et la page de remerciement n'en portent pas ;
-// une annexe affiche son repère (A1, A2…) au lieu d'un numéro.
-const { $page, $frontmatter } = useSlideContext()
-const repere = computed(() => {
-  const fm = ($frontmatter as any) ?? {}
-  if (fm.numero === false) return ''
-  if (fm.annexe) return fm.annexe
-  return String($page.value)
-})
+// Pied fin : nom, intitulé court, « n / N » (N = diapositives principales ; une annexe montre son repère).
+const { $frontmatter, $page } = useSlideContext()
+const { slides } = useNav()
+const fm = computed(() => ($frontmatter as any) ?? {})
+const total = computed(() => slides.value.filter((s: any) => !s.meta?.slide?.frontmatter?.annexe).length)
 </script>
 
 <template>
-  <div v-if="repere" class="numero">{{ repere }}</div>
+  <footer v-if="fm.chrome !== false" class="pied">
+    <span>{{ auteur }}</span>
+    <span>Chaîne de données décisionnelle — SAA, Hôpital Sidi Saïd</span>
+    <span class="chiffre">{{ fm.annexe ?? `${$page} / ${total}` }}</span>
+  </footer>
 </template>
 
 <style scoped>
-.numero {
+.pied {
   position: absolute;
-  right: 40px;
-  bottom: 20px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--bas);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 64px;
+  border-top: 1px solid var(--filet);
+  font-family: 'Fira Sans', sans-serif;
   font-size: 16px;
   color: var(--gris);
-  font-variant-numeric: tabular-nums;
+}
+.pied span:last-child {
+  text-align: right;
 }
 </style>

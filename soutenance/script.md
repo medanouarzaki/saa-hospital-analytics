@@ -1,100 +1,126 @@
 # Script de la soutenance
 
 Texte des notes du présentateur, diapositive par diapositive.
-Total des diapositives 1 à 13 : 1295 mots (environ 10.0 minutes).
+Total des diapositives 1 à 16 : 1265 mots (environ 9.7 minutes).
 
 
-## 1. Soutenance du stage d'application
+## 1. Soutenance du stage d’application
 
-*32 mots, environ 15 s*
+*29 mots, environ 13 s*
 
-Bonjour. Je vais vous présenter mon stage d’application, au Service d’Accueil et d’Admission de l’hôpital Sidi Saïd de Meknès : une chaîne de données qui transforme ce que le service saisit en indicateurs.
+Bonjour. Je vais vous présenter mon stage d’application, réalisé cet été au Service d’Accueil et d’Admission de l’hôpital Sidi Saïd de Meknès. Son sujet : une chaîne de données décisionnelle.
 
-## 2. Le service d’accueil enregistre chaque patient, de son arrivée à sa facture
+## 2. Plan
 
-*100 mots, environ 46 s*
+*26 mots, environ 12 s*
 
-Commençons par le service lui-même. Le Service d’Accueil et d’Admission est la porte d’entrée administrative de l’hôpital. Un patient y arrive par deux voies : un rendez-vous, c’est la voie programmée, ou les urgences. Viennent ensuite une consultation ou un séjour, puis une facture. Si la facture reste impayée, elle devient une créance, et une créance appelle une relance. À chacun de ces moments, un agent du service saisit une information dans le logiciel. C’est un hôpital provincial, avec quarante lits en service. Retenez ceci : toute l’activité laisse une trace ici. La question est de savoir ce qu’on peut en tirer.
+Je suivrai six parties : le contexte, la problématique et mes objectifs, la démarche, la réalisation technique, les résultats, et pour finir le bilan et les perspectives.
 
-## 3. Le service doit produire des statistiques, mais deux obstacles l’en empêchent
+## 3. L’organisme d’accueil
 
-*113 mots, environ 52 s*
+*69 mots, environ 32 s*
 
-Ce service a justement une obligation. Le règlement intérieur des hôpitaux lui confie, parmi ses neuf missions, celle d’établir les statistiques. Et la nomenclature nationale attend de chaque établissement seize rubriques précises : admissions, durée de séjour, passages aux urgences. Deux obstacles se sont présentés. D’abord, les données de santé sont confidentielles : aucune donnée réelle ne pouvait sortir de l’hôpital, même anonymisée. Ensuite, l’éditeur du logiciel ne publie aucune structure de données, et le profil réservé aux statistiques demande une habilitation que je n’avais pas. D’où la question de mon travail : à partir des seules données que le service saisit, une chaîne de traitement peut-elle produire les indicateurs attendus ? Voyons comment je l’ai abordée.
+Commençons par le contexte. L’hôpital Sidi Saïd est un hôpital provincial de la région Fès-Meknès. Il dépend du centre hospitalier préfectoral Mohammed V, dont il est l’une des cinq structures. Le recueil statistique du ministère lui attribue quarante lits fonctionnels en 2024. Il a été rénové en 2019 et n’a aucune activité chirurgicale. Mon stage s’est déroulé dans un service que tout patient traverse : le Service d’Accueil et d’Admission.
 
-## 4. La démarche : observer, reproduire, construire, vérifier
+## 4. Le Service d’Accueil et d’Admission
 
-*108 mots, environ 50 s*
+*84 mots, environ 39 s*
 
-J’ai procédé en quatre temps. Observer d’abord : le 28 juillet, sur un poste du service, j’ai relevé quatre écrans, champ par champ, soit 143 éléments. Reproduire ensuite : à partir de cette structure, j’ai écrit un programme qui génère deux ans et demi d’activité, 912 jours. Construire : une chaîne de traitement qui tourne chaque jour, en douze tâches. Enfin vérifier et restituer : chaque indicateur est contrôlé avant d’être affiché sur un tableau de bord, qui en compte quarante. L’ordre compte : j’ai commencé par le service et non par la technique, pour que le modèle colle à ce qui est réellement saisi. Le détail des sept phases est en annexe.
+Ce service a neuf missions, fixées par l’article 35 du règlement intérieur des hôpitaux. Deux m’intéressent : la cinquième, établir les statistiques, et la sixième, la facturation, car c’est là que naît la donnée. Le service travaille sur le logiciel Hosix.NET, découpé en cinq profils. Comme stagiaire, je n’avais accès qu’à un seul : la gestion des rendez-vous. C’est celui que j’ai observé au poste, le 28 juillet, champ par champ. Les quatre autres profils, dont celui des statistiques, sont restés hors de ma portée.
 
-## 5. Les données sont générées, mais leur structure vient du terrain
+## 5. Besoin et contraintes
 
-*109 mots, environ 50 s*
+*83 mots, environ 38 s*
 
-Une question vient naturellement : si les données sont inventées, que valent-elles ? Leur structure vient du terrain. Sur 175 colonnes, près de la moitié ont été vues à l’écran, 41 % viennent d’un document, et 13 % seulement sont supposées. Pour les valeurs, c’est l’inverse : très peu sont observées, la plupart sont des hypothèses, et je le dis clairement. Les volumes, eux, sont calés sur le recueil statistique 2024 du ministère, où l’hôpital figure avec ses quarante lits et ses 1 197 admissions. Enfin, j’ai ajouté exprès des défauts : des doublons, des champs vides, des dates fausses. Comme je les connais, je peux vérifier si la chaîne les retrouve. C’est tout l’intérêt.
+Ce contexte crée un besoin, et deux contraintes.
 
-## 6. Chaque jour, la chaîne transforme des fichiers bruts en indicateurs fiables
+Le besoin : le cahier de charges demande un tableau de bord. Le service doit établir les statistiques, et la nomenclature nationale attend seize rubriques.
 
-*156 mots, environ 72 s*
+Première contrainte : les données de santé sont confidentielles. Aucune donnée réelle ne pouvait sortir de l’hôpital, même anonymisée.
 
-Voici le cœur du travail. Imaginez un centre de tri du courrier. Chaque matin, les fichiers de la veille arrivent : c’est Recevoir.
+Deuxième contrainte : l’éditeur ne publie aucune structure de données, et le profil consacré aux statistiques demande une habilitation que je n’avais pas. Il fallait donc travailler sans données, et sans plan des données.
 
-Puis je contrôle chaque ligne : une date impossible, un âge incohérent, et la ligne est mise de côté avec son motif, comme une lettre mal adressée qu’on range à part. Rien n’est corrigé en silence. Sur toute la période, 106 lignes ont été mises de côté, sur plus de 346 000.
+## 6. Problématique et objectifs
 
-Ensuite j’organise : passages, rendez-vous, factures sont rangés avec leur contexte, prêts à être comptés. C’est un schéma en étoile : l’événement au centre et, autour, qui, quand, où.
+*65 mots, environ 30 s*
 
-Puis je relie : je retrouve les dossiers qui appartiennent à une même personne. J’y reviens dans un instant.
+D’où ma question : à partir des seules données que le service saisit, une chaîne de traitement peut-elle produire les indicateurs que la réglementation attend ? Pour y répondre, je me suis fixé quatre objectifs : documenter la source, construire la chaîne, restituer les résultats, et dire honnêtement ce que chaque résultat prouve. Le plus souvent, avec des données générées, il prouve seulement que le calcul est juste.
 
-Enfin j’affiche, sur un tableau de bord.
+## 7. Planification
 
-Tout cela s’exécute automatiquement, chaque jour. Si un fichier est rechargé, la journée est remplacée, jamais comptée deux fois. Les outils sont en bas, en petit : des outils libres et standards.
+*93 mots, environ 43 s*
 
-## 7. Une même personne peut avoir plusieurs dossiers
+Voici comment le temps s’est réparti, sur les semaines 30 à 36. J’ai commencé par le service, pas par la technique : comprendre et relever les écrans, avec l’observation au poste le 28 juillet. Les autres phases se sont ensuite menées en parallèle, de la semaine 32 à la 34. Une relecture critique, que je n’avais pas prévue, s’est intercalée entre la construction et la rédaction. Elle a coûté du temps, mais elle a corrigé des erreurs avant la remise. Et je le reconnais : la rédaction aurait dû être répartie sur tout le projet.
 
-*120 mots, environ 55 s*
+## 8. Des données générées, mais fondées
 
-Pourquoi relier les dossiers ? Parce qu’une même personne peut en avoir plusieurs. Voici deux fiches fictives : même nom, même date de naissance, même téléphone, mais le prénom est écrit autrement et la pièce d’identité manque d’un côté. Pour un agent, c’est la même personne. Pour une comparaison exacte, ce sont deux inconnus.
+*91 mots, environ 42 s*
 
-Comparer toutes les fiches deux à deux ferait plus de 333 millions de paires. Je ne compare que celles qui se ressemblent déjà : environ cinq mille.
+Sans données réelles, j’ai donc généré un jeu de données. Mais il n’est pas inventé au hasard. Sa structure vient du terrain : près de la moitié des colonnes ont été vues à l’écran, et 41 % viennent d’un document. Les valeurs, elles, sont surtout des hypothèses, et je l’assume. Les volumes sont calés sur le recueil 2024 du ministère : quarante lits, 1 197 admissions. Enfin, j’ai ajouté exprès des défauts, comme des doublons ou des champs vides. Je connais donc la bonne réponse, et je peux vérifier si la chaîne la retrouve.
 
-La comparaison exacte obtient un score de 91 %. La méthode probabiliste additionne les indices, comme un facteur qui reconnaît une adresse mal écrite : elle retrouve les 991 doublons, sans aucune erreur. Attention : c’est démontré sur mes données, pas sur des données réelles.
+## 9. Architecture de la chaîne
 
-## 8. Chaque indicateur est vérifié avant d’être affiché
+*146 mots, environ 67 s*
 
-*107 mots, environ 49 s*
+Passons à la réalisation. Imaginez un centre de tri du courrier. Chaque jour, les fichiers extraits arrivent : c’est recevoir.
 
-Un chiffre affiché doit être juste. Exemple : le taux de rotation des lits a longtemps affiché 74,5. Un contrôle indépendant, qui confronte la page aux valeurs publiées, a révélé l’écart : un facteur 2,5, exactement la durée de la période en années. La page n’annualisait pas. Une fois corrigé, il vaut 29,8, pour 29,9 publié. Aujourd’hui, les quatre indicateurs réglementaires restent à moins de 3 % des valeurs publiées. Je reste honnête sur leur portée : mes volumes sont calés sur cette même publication, donc l’accord prouve que le calcul est juste, pas que l’hôpital fonctionne ainsi. Au total, 80 fichiers de contrôle surveillent la chaîne.
+Un chargeur écrit en Python les dépose dans une base PostgreSQL. Chaque ligne y est contrôlée : une date impossible, et la ligne part en quarantaine avec son motif, comme une lettre mal adressée qu’on range à part. Rien n’est corrigé en silence.
 
-## 9. Le tableau de bord répond à une question de gestion en trois écrans
+Ensuite, les modèles dbt organisent les données : d’abord une couche propre, puis un schéma en étoile, chaque événement au centre et son contexte autour.
 
-*123 mots, environ 57 s*
+Puis la chaîne relie les dossiers d’une même personne, avec Splink, sur DuckDB.
 
-Comment le responsable du service s’en sert-il ? Prenons une vraie question : faut-il ouvrir des créneaux de rendez-vous ? Il ouvre d’abord la page Activité, qui montre si l’activité programmée monte ou baisse sur la période choisie. La barre latérale sépare le pilotage du service de l’évaluation de la chaîne.
+Enfin, Streamlit affiche le tableau de bord.
 
-Il passe ensuite à la page Rendez-vous : délai d’obtention et taux d’absence, par spécialité. Un délai qui s’allonge avec peu d’absences appelle des créneaux en plus. Des absences nombreuses appellent d’abord un rappel des patients. Cette capture porte sur le premier semestre 2025.
+Le tout est orchestré par Airflow, en douze tâches, chaque jour, dans des conteneurs Docker. Si un fichier est rechargé, la journée est remplacée, jamais comptée deux fois. Chaque outil a été choisi pour une propriété dont la chaîne a besoin.
 
-Enfin, la page Données lui permet d’extraire la sélection, pour appuyer sa décision. Le tableau de bord compte neuf pages et quarante indicateurs, chacun avec sa définition et la décision qu’il sert.
+## 10. Les doublons d’identité
 
-## 10. Ce que la chaîne permet de mesurer
+*116 mots, environ 54 s*
 
-*129 mots, environ 60 s*
+Arrêtons-nous sur l’étape relier.
 
-Que permet de mesurer cette chaîne ? Trois exemples, illustratifs, car les données sont générées. Le délai d’obtention d’un rendez-vous : en médiane, 43 jours en ophtalmologie contre 5 en médecine générale. Les urgences : trente passages par jour, dont près des deux tiers relèvent des deux niveaux de tri les moins graves. Le recouvrement : à peine plus d’un cinquième du montant des créances est recouvré, alors que 84 % du montant facturé est encaissé : un taux se lit toujours avec sa population. Ces chiffres montrent que la chaîne sait calculer, pas ce que vit l’hôpital. Un seul résultat porte sur le service réel, et il vient de l’observation : dans le logiciel, une annulation et une absence sont deux choses distinctes. L’annulation libère le créneau, l’absence le perd. Elles appellent des remèdes différents.
+Voici la fiche d’un patient fictif.
 
-## 11. Cinq recommandations, chacune reliée à un indicateur
+Et voici une deuxième fiche, pour la même personne. C’est comme deux dossiers papier de la même personne, rangés dans deux tiroirs différents : même nom, même date de naissance, même téléphone, mais le prénom est écrit autrement et la pièce d’identité manque. Pour un agent, c’est évident. Pour une comparaison exacte, ce sont deux inconnus.
 
-*90 mots, environ 42 s*
+Sur les 991 doublons ajoutés à mon jeu, la comparaison exacte obtient 91 %. La méthode probabiliste, qui additionne les indices champ par champ, atteint 100 %, sans fusion à tort. Pour rester rapide, elle ne compare que 5 014 paires, au lieu de 333 millions. Attention : c’est démontré sur mes données générées.
 
-De là, cinq recommandations, chacune reliée à un indicateur qui en mesurera l’effet. Rappeler les patients dont le rendez-vous approche, d’abord dans les spécialités aux délais les plus longs : la fiche patient porte déjà des cases d’avertissement par SMS. Ouvrir une filière courte pour les deux niveaux de tri les moins graves. Relancer d’abord les créances les plus anciennes. Fiabiliser l’identité au moment même où le dossier est créé, avec la recherche par ressemblance que le logiciel propose déjà. Et ajouter le référentiel des médecins, qui débloquerait une rubrique nationale.
-
-## 12. Bilan : une chaîne prête, des conditions pour passer au réel
+## 11. La vérification des indicateurs
 
 *94 mots, environ 43 s*
 
-Pour conclure. Ce qui est livré : une chaîne complète, automatisée et vérifiée, qui calcule dix des seize rubriques nationales et nomme le champ qui manque aux autres ; et un tableau de bord pensé pour le responsable du service. Pour passer aux données réelles, trois conditions : une convention d’accès aux données, que la confidentialité impose ; une extraction périodique depuis le logiciel ; et l’ajout des trois champs manquants. Ce stage m’a surtout appris qu’un champ renseigné n’est pas forcément un champ juste, et qu’il faut toujours séparer ce que l’on démontre de ce que l’on établit.
+Un indicateur doit aussi être juste. Un exemple : le taux de rotation des lits a longtemps affiché 74,5. Un contrôle indépendant l’a confronté aux valeurs publiées par le ministère. L’écart valait 2,5, exactement la durée de la période en années : la page n’annualisait pas. Une fois corrigé, il vaut 29,8, pour 29,9 publié. Aujourd’hui, les quatre indicateurs réglementaires sont à moins de 3 % des valeurs publiées. Mais je reste prudent : mes volumes sont calés sur cette même publication. L’accord prouve que le calcul est juste, pas que l’hôpital fonctionne ainsi.
 
-## 13. Merci de votre attention
+## 12. Le tableau de bord
+
+*94 mots, environ 43 s*
+
+Venons-en aux résultats. Le tableau de bord sert le responsable du service. Prenons une vraie question : faut-il ouvrir des créneaux de rendez-vous ? Il ouvre d’abord la page Activité, pour voir si l’activité programmée monte.
+
+Puis la page Rendez-vous, que vous voyez ici : délai d’obtention et taux d’absence, par spécialité. Un délai long avec peu d’absences appelle des créneaux. Beaucoup d’absences appellent d’abord un rappel des patients. Cette capture porte sur le premier semestre 2025.
+
+Enfin, la page Données lui permet d’extraire la sélection. Au total, neuf pages et quarante indicateurs, chacun avec sa définition.
+
+## 13. L’analyse de l’activité
+
+*101 mots, environ 47 s*
+
+Que permet de mesurer la chaîne ? Un exemple : le délai médian pour obtenir un rendez-vous. Il va de 5 jours en médecine générale à 43 jours en ophtalmologie. Mais attention : ces chiffres viennent de mes données générées. Ils montrent ce que la chaîne sait mesurer, pas ce que vit l’hôpital. Un seul résultat porte sur le service réel, et il vient de l’observation : dans le logiciel, une annulation n’est pas une absence. L’annulation laisse le temps de réaffecter le créneau, l’absence le perd. Les deux appellent donc des remèdes différents : un rappel pour les absences, une réaffectation rapide pour les annulations.
+
+## 14. Recommandations
+
+*80 mots, environ 37 s*
+
+De là, cinq recommandations, chacune suivie par un indicateur. Rappeler les patients, d’abord dans les spécialités aux délais les plus longs. Ouvrir une filière courte pour les urgences les moins graves. Relancer d’abord les créances les plus anciennes. Fiabiliser l’identité dès la création du dossier, avec la recherche par ressemblance que le logiciel propose déjà. Et ajouter le référentiel des médecins, qui débloquerait une rubrique nationale. Une fois branchés sur des données réelles, ces indicateurs mesureraient l’effet de chaque action.
+
+## 15. Bilan et perspectives
+
+*80 mots, environ 37 s*
+
+Pour conclure. Ce qui est livré : une chaîne complète, automatisée et vérifiée, dix des seize rubriques nationales calculables, et un tableau de bord pour le responsable. Pour passer aux données réelles, il faudrait trois choses : une convention d’accès aux données, une extraction périodique depuis le logiciel, et l’ajout des trois champs manquants. Ce stage m’a surtout appris qu’un champ renseigné n’est pas forcément un champ juste, et qu’il faut toujours séparer ce que l’on démontre de ce que l’on établit.
+
+## 16. Merci de votre attention
 
 *14 mots, environ 6 s*
 
