@@ -136,3 +136,30 @@
 .annexe [class] {
   border-radius: 0 !important;
 }
+
+/* Diapositives de résultats : deux graphiques côte à côte, lecture dessous, note en bas. */
+.res {
+  justify-content: space-between;
+}
+.res .cols {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 590px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.res .st {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.res .lecture {
+  font-size: 24px;
+  margin-top: 10px;
+  line-height: 1.32;
+}
+.note-gen {
+  font-size: 18px;
+  color: var(--gris);
+  padding-top: 6px;
+}

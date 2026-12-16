@@ -2,35 +2,59 @@
 import { computed } from 'vue'
 import { useSlideContext } from '@slidev/client'
 
-// Section 9.2 du rapport : le scénario en trois pages, révélées une à une.
-// La capture montre la page Rendez-vous, recadrée sur le tableau du délai d'obtention.
+// Section 9.2 du rapport : le scénario en trois pages. La capture change à chaque clic.
+// Recadrages : graphiques et indicateurs seulement, jamais un tableau ni un nom de colonne technique,
+// et aucun chiffre lisible qui contredirait la diapositive des résultats.
 const { $clicks } = useSlideContext()
-const c = computed(() => $clicks.value)
-const etapes = [
-  ['Page Activité', 'l’activité programmée monte-t-elle sur la période ?'],
-  ['Page Rendez-vous', 'délai d’obtention et taux d’absence, par spécialité'],
-  ['Page Données', 'extraire la sélection pour appuyer la décision'],
+const etape = computed(() => Math.min($clicks.value, 2))
+type Cadre = [number, number, number, number]
+const pages = [
+  {
+    nom: 'Page Activité', lit: 'l’activité programmée monte-t-elle ?',
+    vues: [{ src: '/images/page-activite.png', w: 3386, h: 1698, cadre: [0.215, 0.25, 0.585, 0.495] as Cadre }],
+    periode: 'Volume d’événements par jour, de janvier 2024 à juin 2026.',
+  },
+  {
+    nom: 'Page Rendez-vous', lit: 'délai d’obtention et absences, par spécialité',
+    vues: [{ src: '/images/page-rendez-vous.png', w: 2490, h: 1764, cadre: [0, 0.02, 0.97, 0.405] as Cadre }],
+    periode: 'Filtre de période réglé ici sur le premier semestre 2025.',
+  },
+  {
+    nom: 'Page Données', lit: 'extraire la sélection pour décider',
+    vues: [
+      { src: '/images/page-donnees.png', w: 3382, h: 1714, cadre: [0.215, 0.005, 0.2, 0.14] as Cadre, largeur: '52%' },
+      { src: '/images/page-donnees.png', w: 3382, h: 1714, cadre: [0.215, 0.775, 0.42, 0.16] as Cadre, largeur: '100%' },
+    ],
+    periode: 'Lignes retenues, puis téléchargement du fichier, sur la période complète.',
+  },
 ]
 </script>
 
 <template>
   <div class="scenario">
     <figure>
-      <Capture src="/images/page-rendez-vous.png" :largeur-img="2490" :hauteur-img="1764" :cadre="[0.31, 0.345, 0.69, 0.64]" alt="Page Rendez-vous du tableau de bord" />
-      <figcaption class="legende">Page Rendez-vous, délai d’obtention par spécialité, sur des données générées.</figcaption>
+      <div class="cadre">
+        <template v-for="(p, i) in pages" :key="p.nom">
+          <div v-show="i === etape" class="vues">
+            <div v-for="(v, k) in p.vues" :key="k" :style="{ width: (v as any).largeur ?? '100%' }">
+              <Capture :src="v.src" :largeur-img="v.w" :hauteur-img="v.h" :cadre="v.cadre" :alt="p.nom" />
+            </div>
+          </div>
+        </template>
+      </div>
+      <figcaption class="legende">{{ pages[etape].nom }} — {{ pages[etape].periode }} Données générées.</figcaption>
     </figure>
     <div class="droite">
       <p class="question">Faut-il ouvrir des créneaux de rendez-vous&#8239;?</p>
       <ol>
-        <li v-for="(e, i) in etapes" :key="i" :class="{ cache: c < i }">
+        <li v-for="(p, i) in pages" :key="i" :class="{ actif: i === etape }">
           <span class="n">{{ i + 1 }}</span>
           <div>
-            <div class="t">{{ e[0] }}</div>
-            <div class="legende">{{ e[1] }}</div>
+            <div class="t">{{ p.nom }}</div>
+            <div class="sous">{{ p.lit }}</div>
           </div>
         </li>
       </ol>
-      <p class="bilan">9 pages, 40 indicateurs, chacun avec sa définition et la décision qu’il sert.</p>
     </div>
   </div>
 </template>
@@ -39,24 +63,37 @@ const etapes = [
 .scenario {
   flex: 1;
   display: grid;
-  grid-template-columns: 680px 1fr;
+  grid-template-columns: 60% 1fr;
   gap: 44px;
   align-items: center;
 }
 figure {
   margin: 0;
 }
-figcaption {
-  margin-top: 8px;
+.cadre {
+  height: 360px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--filet);
+  padding: 12px;
+}
+.vues {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 :deep(.capture) {
-  border-radius: 2px !important;
-  border: 1px solid var(--filet) !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+figcaption {
+  margin-top: 8px;
 }
 .question {
   font-size: 26px;
   font-weight: 600;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 ol {
   list-style: none;
@@ -64,31 +101,32 @@ ol {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
 }
 li {
   display: grid;
-  grid-template-columns: 36px 1fr;
+  grid-template-columns: 34px 1fr;
   gap: 10px;
-  transition: opacity 200ms ease;
+  color: var(--gris-clair);
 }
 .n {
   font-size: 26px;
   font-weight: 600;
-  color: var(--vert);
 }
 .t {
   font-size: 24px;
   font-weight: 600;
 }
-.bilan {
-  margin-top: 26px;
-  padding-top: 14px;
-  border-top: 1px solid var(--filet);
-  font-size: 20px;
-  color: var(--gris);
+.sous {
+  font-size: 19px;
 }
-.cache {
-  opacity: 0;
+li.actif {
+  color: var(--encre);
+}
+li.actif .n {
+  color: var(--vert);
+}
+li.actif .sous {
+  color: var(--gris);
 }
 </style>

@@ -1,7 +1,7 @@
 # Script de la soutenance
 
 Texte des notes du présentateur, diapositive par diapositive.
-Total des diapositives 1 à 16 : 1264 mots (environ 9.7 minutes).
+Total des diapositives 1 à 17 : 1300 mots (environ 10.0 minutes).
 
 
 ## 1. Soutenance du stage d’application
@@ -18,15 +18,15 @@ Je suivrai six parties : le contexte, la problématique et mes objectifs, la dé
 
 ## 3. L’organisme d’accueil
 
-*69 mots, environ 32 s*
+*50 mots, environ 23 s*
 
-Commençons par le contexte. L’hôpital Sidi Saïd est un hôpital provincial de la région Fès-Meknès. Il dépend du centre hospitalier préfectoral Mohammed V, dont il est l’une des cinq structures. Le recueil statistique du ministère lui attribue quarante lits fonctionnels en 2024. Il a été rénové en 2019 et n’a aucune activité chirurgicale. Mon stage s’est déroulé dans un service que tout patient traverse : le Service d’Accueil et d’Admission.
+Commençons par le contexte. L’hôpital Sidi Saïd est un hôpital provincial de la région Fès-Meknès. Il dépend du centre hospitalier préfectoral Mohammed V. Le recueil statistique du ministère lui attribue quarante lits fonctionnels en 2024. Il n’a aucune activité chirurgicale. Mon stage s’est déroulé dans son Service d’Accueil et d’Admission.
 
 ## 4. Le Service d’Accueil et d’Admission
 
-*84 mots, environ 39 s*
+*60 mots, environ 28 s*
 
-Ce service a neuf missions, fixées par l’article 35 du règlement intérieur des hôpitaux. Deux m’intéressent : la cinquième, établir les statistiques, et la sixième, la facturation, car c’est là que naît la donnée. Le service travaille sur le logiciel Hosix.NET, découpé en cinq profils. Comme stagiaire, je n’avais accès qu’à un seul : la gestion des rendez-vous. C’est celui que j’ai observé au poste, le 28 juillet, champ par champ. Les quatre autres profils, dont celui des statistiques, sont restés hors de ma portée.
+Le règlement intérieur lui fixe neuf missions. Deux m’intéressent : la cinquième, établir les statistiques, et la sixième, la facturation, car c’est là que naît la donnée. Le service travaille sur le logiciel Hosix.NET, découpé en cinq profils. Comme stagiaire, je n’avais accès qu’à un seul : la gestion des rendez-vous. C’est celui que j’ai observé au poste, le 28 juillet.
 
 ## 5. Le besoin et la contrainte
 
@@ -52,9 +52,9 @@ Voici comment le temps s’est réparti, sur les semaines 30 à 36. J’ai comme
 
 ## 8. Des données générées, mais fondées
 
-*91 mots, environ 42 s*
+*73 mots, environ 34 s*
 
-Sans données réelles, j’ai donc généré un jeu de données. Mais il n’est pas inventé au hasard. Sa structure vient du terrain : près de la moitié des colonnes ont été vues à l’écran, et 41 % viennent d’un document. Les valeurs, elles, sont surtout des hypothèses, et je l’assume. Les volumes sont calés sur le recueil 2024 du ministère : quarante lits, 1 197 admissions. Enfin, j’ai ajouté exprès des défauts, comme des doublons ou des champs vides. Je connais donc la bonne réponse, et je peux vérifier si la chaîne la retrouve.
+Sans données réelles, j’ai donc généré un jeu de données. Sa structure vient du terrain : près de la moitié des colonnes viennent de l’écran, et 41 % viennent d’un document. Les valeurs, elles, sont surtout des hypothèses, et je l’assume. Les volumes sont calés sur le recueil 2024 du ministère. Enfin, j’ai ajouté exprès des défauts, comme des doublons. Je connais donc la bonne réponse, et je peux vérifier si la chaîne la retrouve.
 
 ## 9. Architecture de la chaîne
 
@@ -92,33 +92,43 @@ Un indicateur doit aussi être juste. Un exemple : le taux de rotation des lits 
 
 ## 12. Le tableau de bord
 
-*94 mots, environ 43 s*
+*92 mots, environ 42 s*
 
-Venons-en aux résultats. Le tableau de bord sert le responsable du service. Prenons une vraie question : faut-il ouvrir des créneaux de rendez-vous ? Il ouvre d’abord la page Activité, pour voir si l’activité programmée monte.
+Venons-en aux résultats, en commençant par l’outil. Le tableau de bord sert le responsable du service. Prenons une vraie question : faut-il ouvrir des créneaux de rendez-vous ? Il ouvre d’abord la page Activité, pour voir si l’activité programmée monte sur la période.
 
-Puis la page Rendez-vous, que vous voyez ici : délai d’obtention et taux d’absence, par spécialité. Un délai long avec peu d’absences appelle des créneaux. Beaucoup d’absences appellent d’abord un rappel des patients. Cette capture porte sur le premier semestre 2025.
+Puis la page Rendez-vous, où il lit le délai d’obtention et les absences, par spécialité.
 
-Enfin, la page Données lui permet d’extraire la sélection. Au total, neuf pages et quarante indicateurs, chacun avec sa définition.
+Enfin, la page Données, pour extraire la sélection et appuyer sa décision. Le tableau de bord compte neuf pages et quarante indicateurs, chacun avec sa définition et la décision qu’il sert. Voyons maintenant ce qu’il montre.
 
-## 13. L’analyse de l’activité
+## 13. Résultats : les rendez-vous
 
-*101 mots, environ 47 s*
+*112 mots, environ 52 s*
 
-Que permet de mesurer la chaîne ? Un exemple : le délai médian pour obtenir un rendez-vous. Il va de 5 jours en médecine générale à 43 jours en ophtalmologie. Mais attention : ces chiffres viennent de mes données générées. Ils montrent ce que la chaîne sait mesurer, pas ce que vit l’hôpital. Un seul résultat porte sur le service réel, et il vient de l’observation : dans le logiciel, une annulation n’est pas une absence. L’annulation laisse le temps de réaffecter le créneau, l’absence le perd. Les deux appellent donc des remèdes différents : un rappel pour les absences, une réaffectation rapide pour les annulations.
+Premier résultat : les rendez-vous. Le délai médian pour obtenir un rendez-vous varie fortement selon la spécialité : 43 jours en ophtalmologie, 5 en médecine générale, soit 8,6 fois plus. C’est là qu’il faut agir en premier.
 
-## 14. Recommandations
+Que deviennent les 14 169 rendez-vous ? 10 280 sont honorés. Mais 2 496 patients ne se présentent pas, soit 17,6 %, et 961 rendez-vous sont annulés, 6,8 %. Or j’ai observé dans le logiciel que l’annulation et l’absence sont saisies séparément. Ce sont deux problèmes : une annulation laisse le temps de réaffecter le créneau, une absence le perd. D’où une action ciblée : rappeler les patients avant leur rendez-vous, d’abord là où l’attente est la plus longue.
 
-*80 mots, environ 37 s*
+## 14. Résultats : urgences et facturation
 
-De là, cinq recommandations, chacune suivie par un indicateur. Rappeler les patients, d’abord dans les spécialités aux délais les plus longs. Ouvrir une filière courte pour les urgences les moins graves. Relancer d’abord les créances les plus anciennes. Fiabiliser l’identité dès la création du dossier, avec la recherche par ressemblance que le logiciel propose déjà. Et ajouter le référentiel des médecins, qui débloquerait une rubrique nationale. Une fois branchés sur des données réelles, ces indicateurs mesureraient l’effet de chaque action.
+*92 mots, environ 42 s*
 
-## 15. Bilan et perspectives
+Deuxième résultat : les urgences et la facturation. Aux urgences, les passages se répartissent en cinq niveaux de tri. Les deux niveaux les moins graves réunissent 62,7 % des passages : des venues qui relèvent d’une consultation ordinaire. Cela appelle une filière courte, séparée de la file principale.
+
+Côté facturation, je regarde les créances non soldées. 56,3 % du montant restant dû a plus d’un an, et le taux de recouvrement n’est que de 21,6 %. Plus une créance vieillit, moins elle se recouvre. L’action en découle : relancer d’abord les créances les plus anciennes.
+
+## 15. Recommandations
+
+*76 mots, environ 35 s*
+
+Voici les cinq recommandations, chacune reliée à un constat et à un indicateur qui mesurera son effet. Rappeler les patients, d’abord aux délais longs. Ouvrir une filière courte pour les urgences peu graves. Relancer d’abord les créances anciennes. Fiabiliser l’identité dès la création du dossier, contre les doublons vus tout à l’heure. Et ajouter les champs manquants, en commençant par le référentiel des médecins. Branchés sur des données réelles, ces indicateurs mesureraient l’effet de chaque action.
+
+## 16. Bilan et perspectives
 
 *80 mots, environ 37 s*
 
 Pour conclure. Ce qui est livré : une chaîne complète, automatisée et vérifiée, dix des seize rubriques nationales calculables, et un tableau de bord pour le responsable. Pour passer aux données réelles, il faudrait trois choses : une convention d’accès aux données, une extraction périodique depuis le logiciel, et l’ajout des trois champs manquants. Ce stage m’a surtout appris qu’un champ renseigné n’est pas forcément un champ juste, et qu’il faut toujours séparer ce que l’on démontre de ce que l’on établit.
 
-## 16. Merci de votre attention
+## 17. Merci de votre attention
 
 *14 mots, environ 6 s*
 

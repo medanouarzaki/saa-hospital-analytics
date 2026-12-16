@@ -76,7 +76,7 @@ partie: 1
 </style>
 
 <!--
-Commençons par le contexte. L’hôpital Sidi Saïd est un hôpital provincial de la région Fès-Meknès. Il dépend du centre hospitalier préfectoral Mohammed V, dont il est l’une des cinq structures. Le recueil statistique du ministère lui attribue quarante lits fonctionnels en 2024. Il a été rénové en 2019 et n’a aucune activité chirurgicale. Mon stage s’est déroulé dans un service que tout patient traverse : le Service d’Accueil et d’Admission.
+Commençons par le contexte. L’hôpital Sidi Saïd est un hôpital provincial de la région Fès-Meknès. Il dépend du centre hospitalier préfectoral Mohammed V. Le recueil statistique du ministère lui attribue quarante lits fonctionnels en 2024. Il n’a aucune activité chirurgicale. Mon stage s’est déroulé dans son Service d’Accueil et d’Admission.
 -->
 
 ---
@@ -128,7 +128,7 @@ partie: 1
 </style>
 
 <!--
-Ce service a neuf missions, fixées par l’article 35 du règlement intérieur des hôpitaux. Deux m’intéressent : la cinquième, établir les statistiques, et la sixième, la facturation, car c’est là que naît la donnée. Le service travaille sur le logiciel Hosix.NET, découpé en cinq profils. Comme stagiaire, je n’avais accès qu’à un seul : la gestion des rendez-vous. C’est celui que j’ai observé au poste, le 28 juillet, champ par champ. Les quatre autres profils, dont celui des statistiques, sont restés hors de ma portée.
+Le règlement intérieur lui fixe neuf missions. Deux m’intéressent : la cinquième, établir les statistiques, et la sixième, la facturation, car c’est là que naît la donnée. Le service travaille sur le logiciel Hosix.NET, découpé en cinq profils. Comme stagiaire, je n’avais accès qu’à un seul : la gestion des rendez-vous. C’est celui que j’ai observé au poste, le 28 juillet.
 -->
 
 ---
@@ -243,7 +243,7 @@ partie: 3
 </style>
 
 <!--
-Sans données réelles, j’ai donc généré un jeu de données. Mais il n’est pas inventé au hasard. Sa structure vient du terrain : près de la moitié des colonnes ont été vues à l’écran, et 41 % viennent d’un document. Les valeurs, elles, sont surtout des hypothèses, et je l’assume. Les volumes sont calés sur le recueil 2024 du ministère : quarante lits, 1 197 admissions. Enfin, j’ai ajouté exprès des défauts, comme des doublons ou des champs vides. Je connais donc la bonne réponse, et je peux vérifier si la chaîne la retrouve.
+Sans données réelles, j’ai donc généré un jeu de données. Sa structure vient du terrain : près de la moitié des colonnes viennent de l’écran, et 41 % viennent d’un document. Les valeurs, elles, sont surtout des hypothèses, et je l’assume. Les volumes sont calés sur le recueil 2024 du ministère. Enfin, j’ai ajouté exprès des défauts, comme des doublons. Je connais donc la bonne réponse, et je peux vérifier si la chaîne la retrouve.
 -->
 
 ---
@@ -307,36 +307,99 @@ clicks: 2
 
 # Le tableau de bord
 
-<div class="corps"><Scenario /></div>
+<div class="corps c12">
+  <Scenario />
+  <p class="discret">9 pages, 40 indicateurs, chacun avec sa définition et la décision qu’il sert.</p>
+</div>
+
+<style>
+.c12 { gap: 10px; }
+.c12 .discret { font-size: 18px; color: var(--gris); border-top: 1px solid var(--filet); padding-top: 8px; }
+</style>
 
 <!--
-Venons-en aux résultats. Le tableau de bord sert le responsable du service. Prenons une vraie question : faut-il ouvrir des créneaux de rendez-vous ? Il ouvre d’abord la page Activité, pour voir si l’activité programmée monte.
+Venons-en aux résultats, en commençant par l’outil. Le tableau de bord sert le responsable du service. Prenons une vraie question : faut-il ouvrir des créneaux de rendez-vous ? Il ouvre d’abord la page Activité, pour voir si l’activité programmée monte sur la période.
 
-[click] Puis la page Rendez-vous, que vous voyez ici : délai d’obtention et taux d’absence, par spécialité. Un délai long avec peu d’absences appelle des créneaux. Beaucoup d’absences appellent d’abord un rappel des patients. Cette capture porte sur le premier semestre 2025.
+[click] Puis la page Rendez-vous, où il lit le délai d’obtention et les absences, par spécialité.
 
-[click] Enfin, la page Données lui permet d’extraire la sélection. Au total, neuf pages et quarante indicateurs, chacun avec sa définition.
+[click] Enfin, la page Données, pour extraire la sélection et appuyer sa décision. Le tableau de bord compte neuf pages et quarante indicateurs, chacun avec sa définition et la décision qu’il sert. Voyons maintenant ce qu’il montre.
 -->
 
 ---
 partie: 5
+clicks: 1
 ---
 
-# L’analyse de l’activité
+# Résultats : les rendez-vous
 
-<div class="corps c13">
-  <Delais />
-  <p class="avert">Chiffres issus des données générées : ils montrent ce que la chaîne sait mesurer.</p>
-  <p class="fait"><span class="vert">Fait observé dans le logiciel :</span> une annulation n’est pas une absence.</p>
+<div class="corps res">
+  <div class="cols">
+    <div>
+      <div class="st">Délai médian d’obtention</div>
+      <BarresH :max="43" :items="[
+        { label: 'Ophtalmologie', valeur: 43, texte: '43 j', cle: true },
+        { label: 'Cardiologie', valeur: 29, texte: '29 j' },
+        { label: 'Gynéco-obstétrique', valeur: 28, texte: '28 j' },
+        { label: 'Dermatologie', valeur: 24, texte: '24 j' },
+        { label: 'Médecine interne', valeur: 20, texte: '20 j' },
+        { label: 'ORL', valeur: 18, texte: '18 j' },
+        { label: 'Pédiatrie', valeur: 14, texte: '14 j' },
+        { label: 'Médecine générale', valeur: 5, texte: '5 j', cle: true },
+      ]" />
+      <p class="lecture">En ophtalmologie, le délai est 8,6 fois plus long qu’en médecine générale&#8239;: c’est là qu’agir en premier.</p>
+    </div>
+    <div v-click>
+      <div class="st">Ce que deviennent les 14&#8239;169 rendez-vous</div>
+      <IssuesRdv />
+      <p class="lecture"><span class="vert">Observé dans le logiciel&#8239;:</span> annulation et absence sont saisies séparément. Deux problèmes différents, donc deux actions différentes.</p>
+    </div>
+  </div>
+  <p class="note-gen">Données générées : ces chiffres montrent ce que la chaîne sait mesurer, pas l’activité réelle du service.</p>
 </div>
 
-<style>
-.c13 { justify-content: center; gap: 20px; }
-.c13 .avert { font-size: 22px; color: var(--gris); }
-.c13 .fait { font-size: 26px; font-weight: 600; padding-top: 18px; border-top: 2px solid var(--vert); }
-</style>
+<!--
+Premier résultat : les rendez-vous. Le délai médian pour obtenir un rendez-vous varie fortement selon la spécialité : 43 jours en ophtalmologie, 5 en médecine générale, soit 8,6 fois plus. C’est là qu’il faut agir en premier.
+
+[click] Que deviennent les 14 169 rendez-vous ? 10 280 sont honorés. Mais 2 496 patients ne se présentent pas, soit 17,6 %, et 961 rendez-vous sont annulés, 6,8 %. Or j’ai observé dans le logiciel que l’annulation et l’absence sont saisies séparément. Ce sont deux problèmes : une annulation laisse le temps de réaffecter le créneau, une absence le perd. D’où une action ciblée : rappeler les patients avant leur rendez-vous, d’abord là où l’attente est la plus longue.
+-->
+
+---
+partie: 5
+clicks: 1
+---
+
+# Résultats : urgences et facturation
+
+<div class="corps res">
+  <div class="cols">
+    <div>
+      <div class="st">Urgences par niveau de tri</div>
+      <BarresH :max="41.3" :col-label="250" :items="[
+        { label: 'Niveau 1, le plus grave', valeur: 2.0, texte: '2,0 %' },
+        { label: 'Niveau 2', valeur: 8.1, texte: '8,1 %' },
+        { label: 'Niveau 3', valeur: 27.2, texte: '27,2 %' },
+        { label: 'Niveau 4', valeur: 41.3, texte: '41,3 %', cle: true },
+        { label: 'Niveau 5, le moins grave', valeur: 21.4, texte: '21,4 %', cle: true },
+      ]" />
+      <p class="lecture">62,7&#8239;% des passages relèvent des deux niveaux les moins graves.</p>
+    </div>
+    <div v-click>
+      <div class="st">Créances non soldées : part du restant dû</div>
+      <BarresH :max="56.3" :col-label="190" :largeur="500" :items="[
+        { label: 'moins de 6 mois', valeur: 20.5, texte: '20,5 %' },
+        { label: '6 mois à 1 an', valeur: 23.2, texte: '23,2 %' },
+        { label: 'plus d’un an', valeur: 56.3, texte: '56,3 %', cle: true },
+      ]" />
+      <p class="lecture">56,3&#8239;% du restant dû a plus d’un an&#8239;; taux de recouvrement&#8239;: 21,6&#8239;%.</p>
+    </div>
+  </div>
+  <p class="note-gen">Données générées : ces chiffres montrent ce que la chaîne sait mesurer, pas l’activité réelle du service.</p>
+</div>
 
 <!--
-Que permet de mesurer la chaîne ? Un exemple : le délai médian pour obtenir un rendez-vous. Il va de 5 jours en médecine générale à 43 jours en ophtalmologie. Mais attention : ces chiffres viennent de mes données générées. Ils montrent ce que la chaîne sait mesurer, pas ce que vit l’hôpital. Un seul résultat porte sur le service réel, et il vient de l’observation : dans le logiciel, une annulation n’est pas une absence. L’annulation laisse le temps de réaffecter le créneau, l’absence le perd. Les deux appellent donc des remèdes différents : un rappel pour les absences, une réaffectation rapide pour les annulations.
+Deuxième résultat : les urgences et la facturation. Aux urgences, les passages se répartissent en cinq niveaux de tri. Les deux niveaux les moins graves réunissent 62,7 % des passages : des venues qui relèvent d’une consultation ordinaire. Cela appelle une filière courte, séparée de la file principale.
+
+[click] Côté facturation, je regarde les créances non soldées. 56,3 % du montant restant dû a plus d’un an, et le taux de recouvrement n’est que de 21,6 %. Plus une créance vieillit, moins elle se recouvre. L’action en découle : relancer d’abord les créances les plus anciennes.
 -->
 
 ---
@@ -345,30 +408,30 @@ partie: 5
 
 # Recommandations
 
-<div class="corps c14">
+<div class="corps c15r">
 <table class="recos">
-  <thead><tr><th>Recommandation</th><th>Indicateur qui la suit</th></tr></thead>
+  <thead><tr><th>Constat</th><th>Action</th><th>Indicateur de suivi</th></tr></thead>
   <tbody>
-    <tr><td>Rappeler les patients, d’abord dans les spécialités aux délais longs</td><td>délai et taux d’absence par spécialité</td></tr>
-    <tr><td>Ouvrir une filière courte pour les urgences les moins graves</td><td>délai de prise en charge par niveau de tri</td></tr>
-    <tr><td>Relancer d’abord les créances les plus anciennes</td><td>taux de recouvrement, ancienneté du restant dû</td></tr>
-    <tr><td>Fiabiliser l’identité dès la création du dossier</td><td>groupes de doublons, taux de renseignement</td></tr>
-    <tr><td>Ajouter le référentiel des médecins</td><td>rubrique « consultations par médecin » débloquée</td></tr>
+    <tr><td>Délai de 43&#8239;j en ophtalmologie, 17,6&#8239;% d’absents</td><td>Rappeler les patients, d’abord aux délais longs</td><td>taux d’absence par spécialité</td></tr>
+    <tr><td>62,7 % des passages aux urgences peu graves</td><td>Ouvrir une filière courte</td><td>délai de prise en charge par niveau de tri</td></tr>
+    <tr><td>56,3 % du restant dû a plus d’un an</td><td>Relancer d’abord les créances anciennes</td><td>ancienneté du restant dû</td></tr>
+    <tr><td>Une même personne, plusieurs dossiers</td><td>Fiabiliser l’identité dès la création</td><td>groupes de doublons</td></tr>
+    <tr><td>3 rubriques nationales non calculables</td><td>Ajouter les champs manquants, d’abord le référentiel des médecins</td><td>rubrique « consultations par médecin »</td></tr>
   </tbody>
 </table>
 </div>
 
 <style>
-.c14 { justify-content: center; }
+.c15r { justify-content: center; }
 .recos { width: 100%; border-collapse: collapse; }
-.recos th { text-align: left; font-size: 20px; font-weight: 400; color: var(--gris); padding: 0 16px 10px 0; border-bottom: 1.5px solid var(--encre); }
-.recos td { font-size: 24px; padding: 16px 16px 16px 0; border-bottom: 1px solid var(--filet); vertical-align: top; }
-.recos td:first-child { width: 58%; font-weight: 600; }
-.recos td:last-child { color: var(--vert-fonce); }
+.recos th { text-align: left; font-size: 20px; font-weight: 400; color: var(--gris); padding: 0 20px 10px 0; border-bottom: 1.5px solid var(--encre); }
+.recos td { font-size: 22px; padding: 14px 20px 14px 0; border-bottom: 1px solid var(--filet); vertical-align: top; color: var(--encre); }
+.recos td:nth-child(1) { width: 33%; }
+.recos td:nth-child(2) { width: 37%; font-weight: 600; }
 </style>
 
 <!--
-De là, cinq recommandations, chacune suivie par un indicateur. Rappeler les patients, d’abord dans les spécialités aux délais les plus longs. Ouvrir une filière courte pour les urgences les moins graves. Relancer d’abord les créances les plus anciennes. Fiabiliser l’identité dès la création du dossier, avec la recherche par ressemblance que le logiciel propose déjà. Et ajouter le référentiel des médecins, qui débloquerait une rubrique nationale. Une fois branchés sur des données réelles, ces indicateurs mesureraient l’effet de chaque action.
+Voici les cinq recommandations, chacune reliée à un constat et à un indicateur qui mesurera son effet. Rappeler les patients, d’abord aux délais longs. Ouvrir une filière courte pour les urgences peu graves. Relancer d’abord les créances anciennes. Fiabiliser l’identité dès la création du dossier, contre les doublons vus tout à l’heure. Et ajouter les champs manquants, en commençant par le référentiel des médecins. Branchés sur des données réelles, ces indicateurs mesureraient l’effet de chaque action.
 -->
 
 ---
