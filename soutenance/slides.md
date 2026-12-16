@@ -133,10 +133,10 @@ Ce service a neuf missions, fixées par l’article 35 du règlement intérieur 
 
 ---
 partie: 2
-clicks: 3
+clicks: 2
 ---
 
-# Besoin et contraintes
+# Le besoin et la contrainte
 
 <div class="corps c5">
   <div v-click class="rang">
@@ -153,32 +153,24 @@ clicks: 3
       <p class="legende">Aucun extrait ne peut sortir de l’hôpital, même anonymisé.</p>
     </div>
   </div>
-  <div v-click class="rang">
-    <div class="lib brique">Aucune structure publiée</div>
-    <div>
-      <p>L’éditeur ne décrit aucun schéma de données.</p>
-      <p class="legende">Le profil des rapports et statistiques n’a pas été observé.</p>
-    </div>
-  </div>
 </div>
 
 <style>
 .c5 { display: flex; flex-direction: column; justify-content: center; }
-.c5 .rang { display: grid; grid-template-columns: 330px 1fr; gap: 32px; padding: 26px 0; border-top: 1px solid var(--filet); }
+.c5 .rang { display: grid; grid-template-columns: 330px 1fr; gap: 32px; padding: 44px 0; border-top: 1px solid var(--filet); }
 .c5 .rang:last-child { border-bottom: 1px solid var(--filet); }
 .c5 .lib { font-size: 26px; font-weight: 600; }
-.c5 p { font-size: 26px; }
+.c5 p { font-size: 28px; }
 .c5 p.legende { font-size: 20px; margin-top: 6px; }
 </style>
 
 <!--
-Ce contexte crée un besoin, et deux contraintes.
+Ce contexte crée un besoin, et une contrainte forte.
 
 [click] Le besoin : le cahier de charges demande un tableau de bord. Le service doit établir les statistiques, et la nomenclature nationale attend seize rubriques.
 
-[click] Première contrainte : les données de santé sont confidentielles. Aucune donnée réelle ne pouvait sortir de l’hôpital, même anonymisée.
-
-[click] Deuxième contrainte : l’éditeur ne publie aucune structure de données, et le profil consacré aux statistiques demande une habilitation que je n’avais pas. Il fallait donc travailler sans données, et sans plan des données.
+[click] La contrainte : les données de santé sont confidentielles. Aucune donnée réelle ne pouvait sortir de l’hôpital, même anonymisée.
+Il fallait donc construire la chaîne sans aucune donnée réelle. Plutôt que d’attendre un accès qui ne viendrait pas pendant le stage, j’ai choisi de générer un jeu de données réaliste, en gardant la structure vue à l’écran. C’est ce choix qui guide la suite.
 -->
 
 ---
@@ -225,7 +217,7 @@ partie: 3
 </style>
 
 <!--
-Voici comment le temps s’est réparti, sur les semaines 30 à 36. J’ai commencé par le service, pas par la technique : comprendre et relever les écrans, avec l’observation au poste le 28 juillet. Les autres phases se sont ensuite menées en parallèle, de la semaine 32 à la 34. Une relecture critique, que je n’avais pas prévue, s’est intercalée entre la construction et la rédaction. Elle a coûté du temps, mais elle a corrigé des erreurs avant la remise. Et je le reconnais : la rédaction aurait dû être répartie sur tout le projet.
+Voici comment le temps s’est réparti, sur les semaines 30 à 36. J’ai commencé par le service, pas par la technique : comprendre et relever les écrans, avec l’observation au poste le 28 juillet. Les autres phases se sont ensuite menées en parallèle, de la semaine 32 à la 34. Chaque phase est nommée par ce qu’elle produit, et ses dépendances comptent plus que son ordre. Et je le reconnais : la rédaction aurait dû être répartie sur tout le projet.
 -->
 
 ---
@@ -520,7 +512,7 @@ class: annexe
 <Phases />
 
 <!--
-Question probable : comment le travail a-t-il été organisé ? En sept phases nommées par ce qu’elles font. Les deux premières sont indépendantes ; la génération exige les deux, car la structure vient des écrans et les valeurs des sources. Une relecture critique non prévue a coûté du temps mais corrigé des défauts avant la remise. Et une erreur de cadrage a été corrigée : la presse annonçait 140 lits, le recueil du ministère en compte 40 fonctionnels. Tout a été recalculé depuis ces valeurs.
+Question probable : comment le travail a-t-il été organisé ? En sept phases nommées par ce qu’elles font. Les deux premières sont indépendantes ; la génération exige les deux, car la structure vient des écrans et les valeurs des sources. Et une erreur de cadrage a été corrigée : la presse annonçait 140 lits, le recueil du ministère en compte 40 fonctionnels. Tout a été recalculé depuis ces valeurs.
 -->
 
 ---

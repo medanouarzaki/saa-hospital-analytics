@@ -53,7 +53,6 @@ const col = 52
         </div>
       </div>
       <div class="notes">
-        <p><strong>Une phase non prévue</strong> <span class="etq">: une relecture critique, entre construction et rédaction, a ouvert un travail de reprise et de vérification.</span></p>
         <p><strong>Une erreur de cadrage corrigée</strong> <span class="etq">: 140 lits annoncés par la presse, 40 lits fonctionnels au recueil 2024. Le cadrage se trompait d’un facteur 3,5 sur la capacité et 7,3 sur les séjours ; tout a été recalculé.</span></p>
       </div>
     </div>

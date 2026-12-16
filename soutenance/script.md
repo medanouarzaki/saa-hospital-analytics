@@ -1,7 +1,7 @@
 # Script de la soutenance
 
 Texte des notes du présentateur, diapositive par diapositive.
-Total des diapositives 1 à 16 : 1265 mots (environ 9.7 minutes).
+Total des diapositives 1 à 16 : 1264 mots (environ 9.7 minutes).
 
 
 ## 1. Soutenance du stage d’application
@@ -28,17 +28,15 @@ Commençons par le contexte. L’hôpital Sidi Saïd est un hôpital provincial 
 
 Ce service a neuf missions, fixées par l’article 35 du règlement intérieur des hôpitaux. Deux m’intéressent : la cinquième, établir les statistiques, et la sixième, la facturation, car c’est là que naît la donnée. Le service travaille sur le logiciel Hosix.NET, découpé en cinq profils. Comme stagiaire, je n’avais accès qu’à un seul : la gestion des rendez-vous. C’est celui que j’ai observé au poste, le 28 juillet, champ par champ. Les quatre autres profils, dont celui des statistiques, sont restés hors de ma portée.
 
-## 5. Besoin et contraintes
+## 5. Le besoin et la contrainte
 
-*83 mots, environ 38 s*
+*96 mots, environ 44 s*
 
-Ce contexte crée un besoin, et deux contraintes.
+Ce contexte crée un besoin, et une contrainte forte.
 
 Le besoin : le cahier de charges demande un tableau de bord. Le service doit établir les statistiques, et la nomenclature nationale attend seize rubriques.
 
-Première contrainte : les données de santé sont confidentielles. Aucune donnée réelle ne pouvait sortir de l’hôpital, même anonymisée.
-
-Deuxième contrainte : l’éditeur ne publie aucune structure de données, et le profil consacré aux statistiques demande une habilitation que je n’avais pas. Il fallait donc travailler sans données, et sans plan des données.
+La contrainte : les données de santé sont confidentielles. Aucune donnée réelle ne pouvait sortir de l’hôpital, même anonymisée. Il fallait donc construire la chaîne sans aucune donnée réelle. Plutôt que d’attendre un accès qui ne viendrait pas pendant le stage, j’ai choisi de générer un jeu de données réaliste, en gardant la structure vue à l’écran. C’est ce choix qui guide la suite.
 
 ## 6. Problématique et objectifs
 
@@ -48,9 +46,9 @@ D’où ma question : à partir des seules données que le service saisit, une c
 
 ## 7. Planification
 
-*93 mots, environ 43 s*
+*79 mots, environ 36 s*
 
-Voici comment le temps s’est réparti, sur les semaines 30 à 36. J’ai commencé par le service, pas par la technique : comprendre et relever les écrans, avec l’observation au poste le 28 juillet. Les autres phases se sont ensuite menées en parallèle, de la semaine 32 à la 34. Une relecture critique, que je n’avais pas prévue, s’est intercalée entre la construction et la rédaction. Elle a coûté du temps, mais elle a corrigé des erreurs avant la remise. Et je le reconnais : la rédaction aurait dû être répartie sur tout le projet.
+Voici comment le temps s’est réparti, sur les semaines 30 à 36. J’ai commencé par le service, pas par la technique : comprendre et relever les écrans, avec l’observation au poste le 28 juillet. Les autres phases se sont ensuite menées en parallèle, de la semaine 32 à la 34. Chaque phase est nommée par ce qu’elle produit, et ses dépendances comptent plus que son ordre. Et je le reconnais : la rédaction aurait dû être répartie sur tout le projet.
 
 ## 8. Des données générées, mais fondées
 
@@ -154,7 +152,7 @@ Question probable : un score de 100 %, n’est-ce pas suspect ? Si, et le rappor
 
 *Annexe : réponse courte à la question probable.*
 
-Question probable : comment le travail a-t-il été organisé ? En sept phases nommées par ce qu’elles font. Les deux premières sont indépendantes ; la génération exige les deux, car la structure vient des écrans et les valeurs des sources. Une relecture critique non prévue a coûté du temps mais corrigé des défauts avant la remise. Et une erreur de cadrage a été corrigée : la presse annonçait 140 lits, le recueil du ministère en compte 40 fonctionnels. Tout a été recalculé depuis ces valeurs.
+Question probable : comment le travail a-t-il été organisé ? En sept phases nommées par ce qu’elles font. Les deux premières sont indépendantes ; la génération exige les deux, car la structure vient des écrans et les valeurs des sources. Et une erreur de cadrage a été corrigée : la presse annonçait 140 lits, le recueil du ministère en compte 40 fonctionnels. Tout a été recalculé depuis ces valeurs.
 
 ## A6. Sur 16 rubriques attendues, 10 sont calculables
 

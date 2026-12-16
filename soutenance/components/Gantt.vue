@@ -1,7 +1,6 @@
 <script setup lang="ts">
 // Figure 3.2 du rapport : les 7 phases sur les semaines du stage (report/figures/planification.csv),
-// le jalon de l'observation au poste (28 juillet 2026, semaine 31) et la relecture critique imprévue.
-// Le fichier de données ne porte pas les semaines de la relecture : elle est placée en texte, sans barre.
+// et le jalon de l'observation au poste (28 juillet 2026, semaine 31).
 const semaines = [30, 31, 32, 33, 34, 35, 36]
 const phases = [
   { nom: 'Comprendre le service et relever les écrans', d: 30, f: 34 },
@@ -34,12 +33,6 @@ const larg = (d: number, f: number) => ((f - d + 1) / 7) * 100 + '%'
       <div class="nom">{{ p.nom }}</div>
       <div class="axe grille">
         <span class="barre" :style="{ left: pct(p.d), width: larg(p.d, p.f) }" />
-      </div>
-    </div>
-    <div class="ligne">
-      <div class="nom brique">Relecture critique, imprévue</div>
-      <div class="axe grille">
-        <span class="imprevu legende brique">entre la construction et la rédaction</span>
       </div>
     </div>
   </div>
@@ -93,13 +86,5 @@ const larg = (d: number, f: number) => ((f - d + 1) / 7) * 100 + '%'
   height: 18px;
   background: var(--vert-fonce);
   transform: rotate(45deg);
-}
-.imprevu {
-  position: absolute;
-  left: 12px;
-  top: 10px;
-  font-style: italic;
-  background: #fff;
-  padding: 0 6px;
 }
 </style>
