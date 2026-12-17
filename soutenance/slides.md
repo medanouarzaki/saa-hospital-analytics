@@ -350,8 +350,14 @@ clicks: 1
     </div>
     <div v-click>
       <div class="st">Ce que deviennent les 14&#8239;169 rendez-vous</div>
-      <IssuesRdv />
-      <p class="lecture"><span class="vert">Observé dans le logiciel&#8239;:</span> annulation et absence sont saisies séparément. Deux problèmes différents, donc deux actions différentes.</p>
+      <BarresH :max="10280" :largeur="510" :col-label="160" :place-valeur="160" :items="[
+        { label: 'Honorés', valeur: 10280, texte: '10 280 · 72,6 %', teinte: '#c4c4c4' },
+        { label: 'Absents', valeur: 2496, texte: '2 496 · 17,6 %', cle: true, teinte: '#a63d2a' },
+        { label: 'Annulés', valeur: 961, texte: '961 · 6,8 %', cle: true, teinte: '#3d4f63' },
+        { label: 'Encore ouverts', valeur: 432, texte: '432 · 3,0 %', teinte: '#e6e6e6' },
+      ]" />
+      <p class="lecture">Annulé&#8239;: le rendez-vous est annulé à l’avance. Absent&#8239;: le patient ne vient pas.</p>
+      <p class="lecture">Le logiciel les enregistre séparément (<span class="vert">observé au poste</span>)&#8239;: deux problèmes, deux actions.</p>
     </div>
   </div>
   <p class="note-gen">Données générées : ces chiffres montrent ce que la chaîne sait mesurer, pas l’activité réelle du service.</p>

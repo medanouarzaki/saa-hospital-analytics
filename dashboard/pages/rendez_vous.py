@@ -17,6 +17,7 @@ tri des axes, qui est lexicographique, et le lien avec les exports, où seul le 
 
 from __future__ import annotations
 
+import altair as alt
 import streamlit as st
 
 from dashboard import lecture, rendu
@@ -102,26 +103,36 @@ def rendre() -> None:
     )
     st.dataframe(rendu.avec_libelles(delais, "code_activite", "activite"), hide_index=True)
     # Médiane et 90ᵉ centile côte à côte, jamais empilés : empilées, la hauteur d'une barre serait
-    # leur somme, qui ne mesure rien. Barres horizontales pour que chaque spécialité porte son nom
-    # entier, sans le code.
-    st.bar_chart(
-        rendu.en_nombres(
-            rendu.avec_libelles_seuls(delais, "code_activite", "activite"),
-            "mediane_jours",
-            "p90_jours",
-        ).rename(
-            columns={
-                "code_activite": "Spécialité",
-                "mediane_jours": "Délai médian",
-                "p90_jours": "90e centile",
-            }
+    # leur somme, qui ne mesure rien. Barres horizontales, et graphique écrit directement plutôt que
+    # par le raccourci de barres : celui-ci tronque les libellés longs de l'axe, alors que chaque
+    # spécialité doit porter son nom entier, sans le code.
+    mesures = {"mediane_jours": "Délai médian", "p90_jours": "90e centile"}
+    graphe = (
+        rendu.en_nombres(rendu.avec_libelles_seuls(delais, "code_activite", "activite"), *mesures)
+        .rename(columns={"code_activite": "Spécialité", **mesures})
+        .melt(
+            id_vars="Spécialité",
+            value_vars=list(mesures.values()),
+            var_name="Mesure",
+            value_name="Jours",
+        )
+    )
+    st.altair_chart(
+        alt.Chart(graphe)
+        .mark_bar()
+        .encode(
+            y=alt.Y("Spécialité:N", title=None, axis=alt.Axis(labelLimit=0)),
+            x=alt.X("Jours:Q", title="Jours"),
+            yOffset=alt.YOffset("Mesure:N", sort=list(mesures.values())),
+            color=alt.Color(
+                "Mesure:N",
+                sort=list(mesures.values()),
+                title=None,
+                legend=alt.Legend(orient="bottom"),
+            ),
+            tooltip=["Spécialité", "Mesure", "Jours"],
         ),
-        x="Spécialité",
-        y=["Délai médian", "90e centile"],
-        x_label="Spécialité",
-        y_label="Jours",
-        horizontal=True,
-        stack=False,
+        width="stretch",
     )
 
     rendu.titre_indicateur("rendez_vous_part_jour_meme")
