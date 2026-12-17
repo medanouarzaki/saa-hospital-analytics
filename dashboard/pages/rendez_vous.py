@@ -101,12 +101,27 @@ def rendre() -> None:
         "dimensionnement ; le 90ᵉ centile est donc affiché à côté."
     )
     st.dataframe(rendu.avec_libelles(delais, "code_activite", "activite"), hide_index=True)
+    # Médiane et 90ᵉ centile côte à côte, jamais empilés : empilées, la hauteur d'une barre serait
+    # leur somme, qui ne mesure rien. Barres horizontales pour que chaque spécialité porte son nom
+    # entier, sans le code.
     st.bar_chart(
-        rendu.avec_libelles(delais, "code_activite", "activite"),
-        x="code_activite",
-        y=["mediane_jours", "p90_jours"],
-        x_label="Code d'activité",
+        rendu.en_nombres(
+            rendu.avec_libelles_seuls(delais, "code_activite", "activite"),
+            "mediane_jours",
+            "p90_jours",
+        ).rename(
+            columns={
+                "code_activite": "Spécialité",
+                "mediane_jours": "Délai médian",
+                "p90_jours": "90e centile",
+            }
+        ),
+        x="Spécialité",
+        y=["Délai médian", "90e centile"],
+        x_label="Spécialité",
         y_label="Jours",
+        horizontal=True,
+        stack=False,
     )
 
     rendu.titre_indicateur("rendez_vous_part_jour_meme")

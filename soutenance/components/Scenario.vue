@@ -7,6 +7,8 @@ import { useSlideContext } from '@slidev/client'
 // et aucun chiffre lisible qui contredirait la diapositive des résultats.
 const { $clicks } = useSlideContext()
 const etape = computed(() => Math.min($clicks.value, 2))
+// La page dont la capture est affichée : celle de l'étape, ou la page Activité si l'étape n'en a pas.
+const vue = computed(() => (pages[etape.value].vues ? etape.value : 0))
 type Cadre = [number, number, number, number]
 const pages = [
   {
@@ -16,11 +18,10 @@ const pages = [
   },
   {
     nom: 'Page Rendez-vous', lit: 'délai d’obtention et absences, par spécialité',
-    vues: [
-      { src: '/images/page-rendez-vous-graphiques.png', w: 3200, h: 4800, cadre: [0.37, 0.1315, 0.446, 0.0165] as Cadre },
-      { src: '/images/page-rendez-vous-graphiques.png', w: 3200, h: 4800, cadre: [0.37, 0.3336, 0.446, 0.119] as Cadre },
-    ],
-    periode: 'Délai médian et 90ᵉ centile par spécialité, sur la période complète.',
+    // Pas de capture : celle du délai d'obtention empilait médiane et 90ᵉ centile. L'étape garde
+    // la capture de la page Activité, avec sa légende, jusqu'à une nouvelle capture du graphe corrigé.
+    vues: null,
+    periode: '',
   },
   {
     nom: 'Page Données', lit: 'extraire la sélection pour décider',
@@ -38,14 +39,14 @@ const pages = [
     <figure>
       <div class="cadre">
         <template v-for="(p, i) in pages" :key="p.nom">
-          <div v-show="i === etape" class="vues">
-            <div v-for="(v, k) in p.vues" :key="k" :style="{ width: (v as any).largeur ?? '100%' }">
+          <div v-show="i === vue" class="vues">
+            <div v-for="(v, k) in p.vues ?? []" :key="k" :style="{ width: (v as any).largeur ?? '100%' }">
               <Capture :src="v.src" :largeur-img="v.w" :hauteur-img="v.h" :cadre="v.cadre" :alt="p.nom" />
             </div>
           </div>
         </template>
       </div>
-      <figcaption class="legende">{{ pages[etape].nom }} — {{ pages[etape].periode }} Données générées.</figcaption>
+      <figcaption class="legende">{{ pages[vue].nom }} — {{ pages[vue].periode }} Données générées.</figcaption>
     </figure>
     <div class="droite">
       <p class="question">Faut-il ouvrir des créneaux de rendez-vous&#8239;?</p>

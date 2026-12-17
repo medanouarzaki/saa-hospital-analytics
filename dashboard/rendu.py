@@ -77,6 +77,23 @@ def avec_libelles(tableau, colonne: str, dimension: str):
     )
 
 
+def avec_libelles_seuls(tableau, colonne: str, dimension: str):
+    """Comme `avec_libelles`, mais sans le code : le libellé établi seul, pour l'axe d'un graphique.
+
+    Même règle contre l'invention : un code sans libellé documenté reste affiché tel quel.
+    """
+    if colonne not in tableau.columns:
+        return tableau
+
+    def libelle(code) -> str:
+        entree = _libelles_par_dimension().get(dimension, {}).get(str(code))
+        if entree is None or entree.get("categorie") != "documente":
+            return str(code)
+        return str(entree["libelle"])
+
+    return tableau.assign(**{colonne: tableau[colonne].map(libelle)})
+
+
 def mention_source_libelles(dimension: str) -> None:
     """Cite à l'écran la source qui établit les libellés d'une dimension.
 
