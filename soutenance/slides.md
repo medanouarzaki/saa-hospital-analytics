@@ -422,22 +422,22 @@ partie: 5
     <tr><td>62,7 % des passages aux urgences peu graves</td><td>Ouvrir une filière courte</td><td>délai de prise en charge par niveau de tri</td></tr>
     <tr><td>56,3 % du restant dû a plus d’un an</td><td>Relancer d’abord les créances anciennes</td><td>ancienneté du restant dû</td></tr>
     <tr><td>Une même personne, plusieurs dossiers</td><td>Fiabiliser l’identité dès la création</td><td>groupes de doublons</td></tr>
-    <tr><td>3 rubriques nationales non calculables</td><td>Ajouter les champs manquants, d’abord le référentiel des médecins</td><td>rubrique « consultations par médecin »</td></tr>
   </tbody>
 </table>
 </div>
 
 <style>
-.c15r { justify-content: center; }
-.recos { width: 100%; border-collapse: collapse; }
+.c15r { justify-content: stretch; }
+.recos { width: 100%; height: 100%; border-collapse: collapse; }
+.recos thead tr { height: 0; }
 .recos th { text-align: left; font-size: 20px; font-weight: 400; color: var(--gris); padding: 0 20px 10px 0; border-bottom: 1.5px solid var(--encre); }
-.recos td { font-size: 22px; padding: 14px 20px 14px 0; border-bottom: 1px solid var(--filet); vertical-align: top; color: var(--encre); }
+.recos td { font-size: 22px; padding: 14px 20px 14px 0; border-bottom: 1px solid var(--filet); vertical-align: middle; color: var(--encre); }
 .recos td:nth-child(1) { width: 33%; }
 .recos td:nth-child(2) { width: 37%; font-weight: 600; }
 </style>
 
 <!--
-Voici les cinq recommandations, chacune reliée à un constat et à un indicateur qui mesurera son effet. Rappeler les patients, d’abord aux délais longs. Ouvrir une filière courte pour les urgences peu graves. Relancer d’abord les créances anciennes. Fiabiliser l’identité dès la création du dossier, contre les doublons vus tout à l’heure. Et ajouter les champs manquants, en commençant par le référentiel des médecins. Branchés sur des données réelles, ces indicateurs mesureraient l’effet de chaque action.
+Voici les quatre recommandations, chacune reliée à un constat et à un indicateur qui mesurera son effet. Rappeler les patients, d’abord aux délais longs. Ouvrir une filière courte pour les urgences peu graves. Relancer d’abord les créances anciennes. Fiabiliser l’identité dès la création du dossier, contre les doublons vus tout à l’heure. Branchés sur des données réelles, ces indicateurs mesureraient l’effet de chaque action.
 -->
 
 ---
@@ -450,26 +450,24 @@ partie: 6
   <div>
     <div class="st">Bilan</div>
     <p>Une chaîne complète, automatisée et vérifiée.</p>
-    <p>10 des 16 rubriques nationales calculables.</p>
     <p>Un tableau de bord pour le responsable du service.</p>
   </div>
   <div>
     <div class="st">Perspectives</div>
     <p>Une convention d’accès aux données réelles.</p>
     <p>Une extraction périodique depuis le logiciel.</p>
-    <p>L’ajout des 3 champs manquants.</p>
   </div>
 </div>
 
 <style>
-.c15 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); column-gap: 72px; align-content: center; }
-.c15 > div { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+.c15 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); column-gap: 72px; align-content: center; padding-bottom: 40px; }
+.c15 > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
 .c15 .st { font-size: 28px; font-weight: 600; color: var(--vert); padding-bottom: 12px; margin-bottom: 8px; border-bottom: 2px solid var(--vert); }
 .c15 p { font-size: 26px; padding: 14px 0; border-bottom: 1px solid var(--filet); }
 </style>
 
 <!--
-Pour conclure. Ce qui est livré : une chaîne complète, automatisée et vérifiée, dix des seize rubriques nationales calculables, et un tableau de bord pour le responsable. Pour passer aux données réelles, il faudrait trois choses : une convention d’accès aux données, une extraction périodique depuis le logiciel, et l’ajout des trois champs manquants. Ce stage m’a surtout appris qu’un champ renseigné n’est pas forcément un champ juste, et qu’il faut toujours séparer ce que l’on démontre de ce que l’on établit.
+Pour conclure. Ce qui est livré : une chaîne complète, automatisée et vérifiée, et un tableau de bord pour le responsable. Pour passer aux données réelles, il faudrait deux choses : une convention d’accès aux données et une extraction périodique depuis le logiciel. Ce stage m’a surtout appris qu’un champ renseigné n’est pas forcément un champ juste, et qu’il faut toujours séparer ce que l’on démontre de ce que l’on établit.
 -->
 
 ---

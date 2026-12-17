@@ -120,13 +120,13 @@ Côté facturation, je regarde les créances non soldées. 56,3 % du montant res
 
 *76 mots, environ 35 s*
 
-Voici les cinq recommandations, chacune reliée à un constat et à un indicateur qui mesurera son effet. Rappeler les patients, d’abord aux délais longs. Ouvrir une filière courte pour les urgences peu graves. Relancer d’abord les créances anciennes. Fiabiliser l’identité dès la création du dossier, contre les doublons vus tout à l’heure. Et ajouter les champs manquants, en commençant par le référentiel des médecins. Branchés sur des données réelles, ces indicateurs mesureraient l’effet de chaque action.
+Voici les quatre recommandations, chacune reliée à un constat et à un indicateur qui mesurera son effet. Rappeler les patients, d’abord aux délais longs. Ouvrir une filière courte pour les urgences peu graves. Relancer d’abord les créances anciennes. Fiabiliser l’identité dès la création du dossier, contre les doublons vus tout à l’heure. Branchés sur des données réelles, ces indicateurs mesureraient l’effet de chaque action.
 
 ## 16. Bilan et perspectives
 
 *80 mots, environ 37 s*
 
-Pour conclure. Ce qui est livré : une chaîne complète, automatisée et vérifiée, dix des seize rubriques nationales calculables, et un tableau de bord pour le responsable. Pour passer aux données réelles, il faudrait trois choses : une convention d’accès aux données, une extraction périodique depuis le logiciel, et l’ajout des trois champs manquants. Ce stage m’a surtout appris qu’un champ renseigné n’est pas forcément un champ juste, et qu’il faut toujours séparer ce que l’on démontre de ce que l’on établit.
+Pour conclure. Ce qui est livré : une chaîne complète, automatisée et vérifiée, et un tableau de bord pour le responsable. Pour passer aux données réelles, il faudrait deux choses : une convention d’accès aux données et une extraction périodique depuis le logiciel. Ce stage m’a surtout appris qu’un champ renseigné n’est pas forcément un champ juste, et qu’il faut toujours séparer ce que l’on démontre de ce que l’on établit.
 
 ## 17. Merci de votre attention
 
