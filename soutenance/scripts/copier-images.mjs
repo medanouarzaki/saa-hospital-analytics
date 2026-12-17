@@ -13,7 +13,7 @@ const fichiers = [
   'logos/INSEA-logo.png',
   'logos/HCP-logo.png',
   'tableau-de-bord/page-activite.png',
-  'tableau-de-bord/page-rendez-vous.png',
+  'tableau-de-bord/page-rendez-vous-graphiques.png',
   'tableau-de-bord/page-donnees.png',
   'tableau-de-bord/page-sejours.png',
 ]

@@ -16,8 +16,11 @@ const pages = [
   },
   {
     nom: 'Page Rendez-vous', lit: 'délai d’obtention et absences, par spécialité',
-    vues: [{ src: '/images/page-rendez-vous.png', w: 2490, h: 1764, cadre: [0, 0.02, 0.97, 0.405] as Cadre }],
-    periode: 'Filtre de période réglé ici sur le premier semestre 2025.',
+    vues: [
+      { src: '/images/page-rendez-vous-graphiques.png', w: 3200, h: 4800, cadre: [0.37, 0.1315, 0.446, 0.0165] as Cadre },
+      { src: '/images/page-rendez-vous-graphiques.png', w: 3200, h: 4800, cadre: [0.37, 0.3336, 0.446, 0.119] as Cadre },
+    ],
+    periode: 'Délai médian et 90ᵉ centile par spécialité, sur la période complète.',
   },
   {
     nom: 'Page Données', lit: 'extraire la sélection pour décider',
@@ -116,9 +119,11 @@ li {
 .t {
   font-size: 24px;
   font-weight: 600;
+  line-height: 1.3;
 }
 .sous {
   font-size: 19px;
+  line-height: 1.3;
 }
 li.actif {
   color: var(--encre);

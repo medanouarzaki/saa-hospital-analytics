@@ -5,11 +5,12 @@ const props = defineProps<{
   max: number
   largeur?: number
   colLabel?: number
+  epaisseur?: number
 }>()
 const L = props.largeur ?? 580
 const C = props.colLabel ?? 210
-const H = 26 // hauteur d'une barre
-const PAS = 37 // pas vertical
+const H = props.epaisseur ?? 26 // hauteur d'une barre
+const PAS = H + 11 + Math.round((H - 26) * 0.6) // pas vertical, élargi avec la barre
 const zone = L - C - 90 // place laissée à la valeur au bout de la barre
 const w = (v: number) => (v / props.max) * zone
 </script>

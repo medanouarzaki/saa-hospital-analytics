@@ -374,7 +374,7 @@ clicks: 1
   <div class="cols">
     <div>
       <div class="st">Urgences par niveau de tri</div>
-      <BarresH :max="41.3" :col-label="250" :items="[
+      <BarresH :max="41.3" :col-label="250" :epaisseur="40" :items="[
         { label: 'Niveau 1, le plus grave', valeur: 2.0, texte: '2,0 %' },
         { label: 'Niveau 2', valeur: 8.1, texte: '8,1 %' },
         { label: 'Niveau 3', valeur: 27.2, texte: '27,2 %' },
@@ -385,12 +385,12 @@ clicks: 1
     </div>
     <div v-click>
       <div class="st">Créances non soldées : part du restant dû</div>
-      <BarresH :max="56.3" :col-label="190" :largeur="500" :items="[
+      <BarresH :max="56.3" :col-label="190" :largeur="500" :epaisseur="40" :items="[
         { label: 'moins de 6 mois', valeur: 20.5, texte: '20,5 %' },
         { label: '6 mois à 1 an', valeur: 23.2, texte: '23,2 %' },
         { label: 'plus d’un an', valeur: 56.3, texte: '56,3 %', cle: true },
       ]" />
-      <p class="lecture">56,3&#8239;% du restant dû a plus d’un an&#8239;; taux de recouvrement&#8239;: 21,6&#8239;%.</p>
+      <p class="lecture">Plus de la moitié du restant dû a plus d’un an. Taux de recouvrement des créances&#8239;: 21,6&#8239;%.</p>
     </div>
   </div>
   <p class="note-gen">Données générées : ces chiffres montrent ce que la chaîne sait mesurer, pas l’activité réelle du service.</p>
@@ -456,7 +456,8 @@ partie: 6
 </div>
 
 <style>
-.c15 { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-content: center; }
+.c15 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); column-gap: 72px; align-content: center; }
+.c15 > div { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
 .c15 .st { font-size: 28px; font-weight: 600; color: var(--vert); padding-bottom: 12px; margin-bottom: 8px; border-bottom: 2px solid var(--vert); }
 .c15 p { font-size: 26px; padding: 14px 0; border-bottom: 1px solid var(--filet); }
 </style>
