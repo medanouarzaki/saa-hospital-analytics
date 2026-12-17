@@ -247,8 +247,8 @@ indicateurs:
     section: pilotage
     libelle: Délai d'obtention
     definition: >-
-      Nombre de jours entre la prise et la tenue du rendez-vous, en médiane et
-      au 90e centile, par activité.
+      Délai entre la prise du rendez-vous et sa date, rendez-vous honorés, en
+      médiane et au 90e centile, par activité.
     decision_servie: >-
       Ouvrir ou fermer des créneaux sur les activités dont le délai s'écarte des
       autres.

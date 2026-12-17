@@ -18,10 +18,11 @@ const pages = [
   },
   {
     nom: 'Page Rendez-vous', lit: 'délai d’obtention et absences, par spécialité',
-    // Pas de capture : celle du délai d'obtention empilait médiane et 90ᵉ centile. L'étape garde
-    // la capture de la page Activité, avec sa légende, jusqu'à une nouvelle capture du graphe corrigé.
-    vues: null,
-    periode: '',
+    vues: [
+      { src: '/images/page-rendez-vous-delai.png', w: 1408, h: 1110, cadre: [0, 0, 1, 0.795] as Cadre, largeur: '74%', centre: true },
+      { src: '/images/page-rendez-vous-delai.png', w: 1408, h: 1110, cadre: [0.2, 0.9, 0.3, 0.06] as Cadre, largeur: '24%', centre: true },
+    ],
+    periode: 'délai médian et 90e centile par spécialité, rendez-vous honorés, période complète.',
   },
   {
     nom: 'Page Données', lit: 'extraire la sélection pour décider',
@@ -40,7 +41,7 @@ const pages = [
       <div class="cadre">
         <template v-for="(p, i) in pages" :key="p.nom">
           <div v-show="i === vue" class="vues">
-            <div v-for="(v, k) in p.vues ?? []" :key="k" :style="{ width: (v as any).largeur ?? '100%' }">
+            <div v-for="(v, k) in p.vues ?? []" :key="k" :style="{ width: (v as any).largeur ?? '100%', margin: (v as any).centre ? '0 auto' : undefined }">
               <Capture :src="v.src" :largeur-img="v.w" :hauteur-img="v.h" :cadre="v.cadre" :alt="p.nom" />
             </div>
           </div>

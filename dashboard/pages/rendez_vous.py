@@ -27,13 +27,18 @@ PAGE = "rendez_vous"
 # L'état des rendez-vous, tel que la couche des faits le porte. La correspondance a été établie en
 # confrontant les codes aux colonnes booléennes de la même table, et non supposée.
 ETAT_ANNULE = "AN"
+ETAT_HONORE = "HO"
 ETAT_ABSENCE = "CO"
 
 REQUETES = {
     # Le délai porte sur les rendez-vous obtenus pour un autre jour que celui de la prise : un
     # rendez-vous du jour même a un délai nul par construction et écraserait la médiane. C'est la
     # même population que celle de l'agrégat correspondant, ce qui rend les deux comparables.
-    "rendez_vous_delai_obtention": """
+    # Le délai porte sur les rendez-vous HONORÉS, obtenus pour un autre jour que celui de la
+    # prise : c'est la population que le rapport retient pour ce délai. Un rendez-vous du jour même
+    # a un délai nul par construction et écraserait la médiane. La restriction aux honorés se fait
+    # dans une sous-requête, pour que la clause de période s'applique ensuite sans changement.
+    "rendez_vous_delai_obtention": f"""
         select code_activite,
                count(*) as rendez_vous,
                count(*) filter (where delai_obtention_jours > 0) as avec_delai,
@@ -41,8 +46,8 @@ REQUETES = {
                    filter (where delai_obtention_jours > 0) as mediane_jours,
                percentile_cont(0.9) within group (order by delai_obtention_jours)
                    filter (where delai_obtention_jours > 0) as p90_jours
-        from fct_rendez_vous
-        {filtre}
+        from (select * from fct_rendez_vous where etat = '{ETAT_HONORE}') as fct_rendez_vous
+        {{filtre}}
         group by code_activite
         order by code_activite
     """,
@@ -97,6 +102,7 @@ def rendre() -> None:
     rendu.titre_indicateur("rendez_vous_delai_obtention")
     delais = q("rendez_vous_delai_obtention")
     st.caption(
+        "Le délai porte sur les seuls rendez-vous honorés. "
         "Les rendez-vous obtenus pour le jour même sont exclus du délai : leur délai est nul par "
         "construction. La médiane seule masquerait la queue de distribution, qui commande le "
         "dimensionnement ; le 90ᵉ centile est donc affiché à côté."

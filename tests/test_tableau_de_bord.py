@@ -416,10 +416,17 @@ def test_les_indicateurs_des_trois_pages_egalent_leur_seconde_mesure() -> None:
             if abs(obtenu - attendu) > 1e-12:
                 ecarts.append(f"{identifiant}[{code}] : {obtenu} contre {attendu}")
 
-    # Rendez-vous : le délai, contre l'agrégat des délais.
+    # Rendez-vous : le délai, sur les honorés. L'agrégat des délais porte sur tous les états (il
+    # sert la comparaison au paramètre du générateur) : la référence est donc recalculée ici par
+    # un autre chemin — la colonne booléenne et le marqueur du jour même, au lieu du code d'état
+    # brut et du délai strictement positif que la page emploie.
     delais_agregat = lecture.interroger(
-        "select code_activite, mediane_delai_positif_jours, p90_delai_positif_jours "
-        "from agg_delai_rendez_vous"
+        "select code_activite,"
+        " percentile_cont(0.5) within group (order by delai_obtention_jours)"
+        " filter (where not est_jour_meme) as mediane_delai_positif_jours,"
+        " percentile_cont(0.9) within group (order by delai_obtention_jours)"
+        " filter (where not est_jour_meme) as p90_delai_positif_jours"
+        " from fct_rendez_vous where est_honore group by code_activite"
     ).set_index("code_activite")
     delais = lecture.interroger(
         sans_filtre("rendez_vous", "rendez_vous_delai_obtention")

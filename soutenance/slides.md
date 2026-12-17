@@ -460,10 +460,10 @@ partie: 6
 </div>
 
 <style>
-.c15 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); column-gap: 72px; align-content: center; padding-bottom: 40px; }
+.c15 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); column-gap: 72px; align-content: start; }
 .c15 > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
 .c15 .st { font-size: 28px; font-weight: 600; color: var(--vert); padding-bottom: 12px; margin-bottom: 8px; border-bottom: 2px solid var(--vert); }
-.c15 p { font-size: 26px; padding: 14px 0; border-bottom: 1px solid var(--filet); }
+.c15 p { font-size: 30px; padding: 14px 0; border-bottom: 1px solid var(--filet); }
 </style>
 
 <!--
